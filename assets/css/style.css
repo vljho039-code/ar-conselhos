@@ -203,6 +203,13 @@ main{padding-top:var(--nav-h)}
 .story.live .steps-txt{display:block;flex:1;margin-top:24px}
 .story.live .st{position:absolute;left:0;right:0;top:0;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * var(--dir,1) * 22px));will-change:opacity,transform}
 .story.live .progress{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:20px}
+/* sem vazios: texto centralizado com a barra logo abaixo, quadro azul do tamanho do conteúdo */
+.story.live .card{align-items:center}
+.story.live .txt{justify-content:center}
+.story.live .steps-txt{flex:none;height:236px}
+.story.live .progress{margin-top:24px;padding-top:0}
+.story.live .vis{height:min(70vh,640px);min-height:0}
+@media (min-width:1200px) and (min-height:700px){.story.live .layer{zoom:1.2}}
 .progress i{flex:1;height:3px;border-radius:2px;background:var(--line-2);overflow:hidden;position:relative}
 .progress i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;transform:scaleX(var(--f,0))}
 .progress span{font-size:.8rem;color:var(--t3);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
@@ -415,6 +422,11 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .story .card{grid-template-columns:minmax(0,1fr)}
   .story.live .card{grid-template-rows:minmax(0,1fr) minmax(0,1.05fr);gap:16px;padding-block:16px}
   .story.live .vis{order:-1;min-height:0;padding:16px}
+  .story.live .card{align-items:stretch}
+  .story.live .vis{height:auto}
+  .story.live .txt{justify-content:flex-start}
+  .story.live .steps-txt{flex:1;height:auto}
+  .story.live .progress{margin-top:auto;padding-top:16px}
   .story.live .txt>.tag,.story.live .txt>.h2,.story.live .txt>.intro{display:none}
   .story.live .steps-txt{margin-top:0}
   .story.live .st p{font-size:.93rem}
