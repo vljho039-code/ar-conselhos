@@ -193,7 +193,8 @@
     measure();
     addEventListener('resize', measure);
     /* inclinação leve do cartão da frente seguindo o mouse */
-    let mx = 0, my = 0;
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    let sC = null; /* posição exibida do carrossel, que persegue a da rolagem com inércia */
     const set = (el, k, v) => { if (el._c === undefined) el._c = {}; if (el._c[k] !== v) { el._c[k] = v; el.style.setProperty(k, v); } };
 
     let raf = 0;
@@ -222,39 +223,49 @@
         });
       }
 
-      /* carrossel 3D: a rolagem gira o carrossel e para um instante em cada etapa */
+      /* carrossel 3D em curva: o centro cresce e vem à frente, os lados dobram para trás, encolhem e somem no fundo */
       const r = story.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) {
+      if (r.top < vh * 1.2 && r.bottom > -vh * .2) {
         const p = clamp(-r.top / Math.max(1, r.height - vh));
         const raw = p * (N - 1), base = Math.min(Math.floor(raw), N - 2), f = raw - base;
-        const g = clamp((f - .18) / .64), s = base + g * g * (3 - 2 * g);
-        const w = steps[0].offsetWidth;
+        const g = clamp((f - .2) / .6), sT = base + g * g * g * (g * (g * 6 - 15) + 10);
+        if (sC === null) sC = sT;
+        sC += (sT - sC) * .085;
+        mx += (tx - mx) * .08; my += (ty - my) * .08;
+        const moving = Math.abs(sT - sC) > .0004 || Math.abs(tx - mx) > .002 || Math.abs(ty - my) > .002;
+        if (!moving) sC = sT;
+        const s = sC, w = steps[0].offsetWidth;
         steps.forEach((el, i) => {
-          const d = i - s, a = Math.abs(d), sg = Math.sign(d), n = Math.min(a, 1);
-          const x = sg * (w * .6 * n + w * .085 * Math.max(0, a - 1));
-          const z = -260 * n - 90 * Math.max(0, a - 1) + (1 - n) * 30;
-          const ry = sg * 42 * n;
-          const near = 1 - n;
-          const tilt = near > .01 ? ` rotateX(${(-my * 3 * near).toFixed(2)}deg) rotateY(${(ry + mx * 4 * near).toFixed(2)}deg)` : ` rotateY(${ry.toFixed(2)}deg)`;
-          const t = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px)${tilt}`;
+          const d = i - s, a = Math.abs(d), sg = Math.sign(d);
+          const n = Math.min(a, 1), e = 1 - Math.pow(1 - n, 2), far = Math.max(0, a - 1);
+          const x = sg * (w * .7 * n + w * .07 * far);
+          const z = 70 * (1 - e) - 340 * e - 140 * far;
+          const ry = sg * (48 * e + 8 * Math.min(far, 1));
+          const sc = 1.02 + .02 * (1 - e) - .14 * e - .04 * Math.min(far, 2);
+          const on = 1 - e;
+          const t = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateX(${(-my * 3.5 * on).toFixed(2)}deg) rotateY(${(ry + mx * 5 * on).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
           if (el._t !== t) { el._t = t; el.style.transform = t; }
-          const bl = Math.min(a, 2) * 2.6;
-          const fl = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+          const bl = Math.min(e * 2.2 + far * 1.8, 5.5);
+          const fl = bl > .05 ? `blur(${bl.toFixed(2)}px) saturate(${(1 - .35 * e).toFixed(2)})` : 'none';
           if (el._f !== fl) { el._f = fl; el.style.filter = fl; }
-          set(el, 'opacity', a > 3.2 ? '0' : clamp(1 - Math.max(0, a - .6) * .32).toFixed(3));
+          set(el, 'opacity', a > 3.2 ? '0' : clamp(1 - far * .3).toFixed(3));
+          set(el, '--on', on.toFixed(3));
+          set(el, '--dim', (e * .18 + Math.min(far, 2) * .12).toFixed(3));
           set(el, 'z-index', String(100 - Math.round(a * 10)));
           el.style.pointerEvents = a < .5 ? '' : 'none';
         });
+        set(story, '--glow', (1 - Math.min(1, Math.abs(s - Math.round(s)) * 2.2)).toFixed(3));
         bits.forEach((b, i) => set(b, '--f', clamp(s - i + 1).toFixed(3)));
         stepN.textContent = `${pad(Math.round(s) + 1)} / ${pad(N)}`;
+        if (moving) onScroll();
       }
     };
     story.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2;
+      tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2;
       onScroll();
     });
-    story.addEventListener('pointerleave', () => { mx = my = 0; onScroll(); });
+    story.addEventListener('pointerleave', () => { tx = ty = 0; onScroll(); });
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);

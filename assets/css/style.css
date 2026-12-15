@@ -204,9 +204,14 @@ main{padding-top:var(--nav-h)}
 .story.live{height:var(--h,auto)}
 .story.live .stage{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--nav-h) + clamp(12px,3vh,40px)) 0 clamp(12px,2vh,24px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 /* carrossel 3D: o cartão da etapa atual vem de frente; os vizinhos curvam para trás, menores e borrados */
-.story.live .track{display:grid;overflow:visible;scroll-snap-type:none;padding:0;perspective:1700px;perspective-origin:50% 45%}
-.story.live .step{grid-area:1/1;justify-self:center;width:min(880px,62vw);background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(16,59,96,.45),0 8px 24px -12px rgba(16,59,96,.18);backface-visibility:hidden;will-change:transform,filter,opacity;transform-origin:50% 50%}
-.story.live .step .step-vis{background:var(--blue-l)}
+.story.live .track{display:grid;overflow:visible;scroll-snap-type:none;padding:56px 0;margin:calc(clamp(22px,3.5vh,40px) - 30px) 0 -26px;perspective:1150px;perspective-origin:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+/* halo azul atrás do cartão do meio, mais forte quando ele está parado no centro */
+.story.live .track::before{content:"";grid-area:1/1;justify-self:center;align-self:center;width:min(980px,70vw);height:86%;border-radius:50%;background:radial-gradient(closest-side,rgba(37,130,197,.30),rgba(37,130,197,.08) 60%,transparent);filter:blur(30px);opacity:calc(.35 + var(--glow,1) * .65);transform:translateZ(-500px);pointer-events:none}
+.story.live .step{position:relative;grid-area:1/1;justify-self:center;width:min(880px,60vw);background:#fff;border:1px solid var(--line);box-shadow:0 50px 90px -40px rgba(16,59,96,calc(.15 + var(--on,0) * .4)),0 10px 28px -14px rgba(16,59,96,.2);backface-visibility:hidden;will-change:transform,filter,opacity;transform-origin:50% 50%}
+/* o cartão do meio ganha borda amarela no topo; os de trás recebem um véu claro */
+.story.live .step::before{content:"";position:absolute;left:28px;right:28px;top:-1px;height:4px;border-radius:0 0 4px 4px;background:var(--yellow);transform:scaleX(var(--on,0));transform-origin:50% 0;pointer-events:none}
+.story.live .step::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#f6f9fc;opacity:var(--dim,0);pointer-events:none}
+.story.live .step .step-vis{background:var(--blue-l);height:clamp(270px,38vh,400px)}
 
 /* peças do visual (exemplos ilustrativos, sem dado real de cliente) */
 .win{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 4px rgba(16,59,96,.05),0 22px 48px rgba(16,59,96,.14);overflow:hidden;text-align:left}
@@ -450,7 +455,7 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .hs-head .h2{font-size:1.6rem}
   .story.live .hs-head .h2{font-size:1.3rem;margin-top:8px}
   .story.live .hs-head .tag{display:none}
-  .story.live .step-vis{height:clamp(170px,24vh,220px)}
+  .story.live .step .step-vis{height:clamp(170px,24vh,220px)}
   .story.live .step{padding:14px}
   .story.live .step-txt .risk{display:none}
   .fan img{width:32px}
