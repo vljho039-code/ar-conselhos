@@ -108,10 +108,10 @@
     spans.forEach(s => {
       const k = +s.dataset.v - pos; /* positivo = acima (mais dias) */
       const a = Math.abs(k);
-      if (a > 4.6) { s.style.visibility = 'hidden'; return; }
+      if (a > 1.6) { s.style.visibility = 'hidden'; return; }
       s.style.visibility = '';
       s.style.transform = `translateY(${(-k * 0.64).toFixed(3)}em) rotateX(${(k * 21).toFixed(2)}deg) scale(${(1 - a * 0.13).toFixed(3)})`;
-      s.style.opacity = clamp(1 - a * 0.3, 0, 1).toFixed(3);
+      s.style.opacity = clamp(1 - a * 0.8, 0, 1).toFixed(3);
       s.style.filter = a < 0.05 ? 'none' : `blur(${(a * 2.2).toFixed(2)}px)`;
       s.classList.toggle('cur', +s.dataset.v === at && a < 0.5);
     });

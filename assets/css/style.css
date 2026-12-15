@@ -121,18 +121,9 @@ main{padding-top:var(--nav-h)}
 .dl-side{position:relative}
 .dl-side .to{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .dl-side .to::before{content:"";flex:none;width:28px;height:3px;border-radius:2px;background:var(--yellow)}
-.dl-side .clock{display:flex;gap:6px;margin-top:18px}
-.dl-side .clock span{display:grid;place-items:center;min-width:58px;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:.72rem;color:var(--t2);line-height:1.25}
-.dl-side .clock b{font-size:1.2rem;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
-.month{margin-top:18px;max-width:262px}
-.month p{font-size:.76rem;color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between}
-.month ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.month li{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:.6rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
-.month li.past{background:rgba(255,255,255,.05);color:rgba(255,255,255,.4)}
-.month li.today{background:var(--yellow);color:#111}
-.month li.end{background:#fff;color:var(--navy)}
-.month li.blank{visibility:hidden}
-.dl-side .legal{margin-top:16px;font-size:.8rem;color:var(--t2);max-width:32ch}
+.dl-side .clock{margin-top:14px;font-size:1.05rem;color:var(--t2)}
+.dl-side .clock b{color:#fff;font-weight:600}
+.dl-side .legal{margin-top:28px;font-size:.78rem;color:var(--t3);max-width:30ch}
 
 /* ---------- quem já comprova ---------- */
 .proof{text-align:center}
@@ -450,8 +441,6 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .wheel{width:150px}
   .wheel span{font-size:6.4rem}
   .dl-side .to{font-size:1.15rem}
-  .dl-side .clock span{min-width:48px}
-  .month{display:none}
   .dock{left:12px;right:12px;width:auto;transform:none;padding:8px 8px 8px 14px}
   .dock.off{transform:translateY(24px)}
   .dock p{flex:1}
