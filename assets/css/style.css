@@ -133,8 +133,10 @@ main{padding-top:var(--nav-h)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px);text-align:left}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:220px;padding:24px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .25s,transform .25s}
 .tile:hover{border-color:var(--blue);transform:translateY(-2px)}
-.tile .mark{height:56px;display:flex;align-items:center}
-.tile .mark img{max-height:52px;max-width:80%;width:auto}
+.tile .mark{height:68px;display:flex;align-items:center}
+.tile .mark img{height:auto;width:auto;max-height:54px;max-width:78%}
+.tile .mark img[src*="cra-rj"]{max-height:68px}
+.tile .mark img[src*="cro-am"]{max-height:44px}
 .tile .mark img+.word{display:none}
 .tile .word{font-weight:800;font-size:1.55rem;letter-spacing:-.02em;color:var(--navy)}
 .tile .v{display:block;font-weight:700;font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -201,8 +203,10 @@ main{padding-top:var(--nav-h)}
 .hs-note{padding:10px var(--gut) 0;font-size:.76rem;color:var(--t3)}
 .story.live{height:var(--h,auto)}
 .story.live .stage{position:sticky;top:0;height:100vh;height:100svh;padding:calc(var(--nav-h) + clamp(12px,3vh,40px)) 0 clamp(12px,2vh,24px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.story.live .track{overflow:visible;scroll-snap-type:none;transform:translate3d(var(--x,0px),0,0);will-change:transform}
-.story.live .step{will-change:transform,opacity}
+/* carrossel 3D: o cartão da etapa atual vem de frente; os vizinhos curvam para trás, menores e borrados */
+.story.live .track{display:grid;overflow:visible;scroll-snap-type:none;padding:0;perspective:1700px;perspective-origin:50% 45%}
+.story.live .step{grid-area:1/1;justify-self:center;width:min(880px,62vw);background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(16,59,96,.45),0 8px 24px -12px rgba(16,59,96,.18);backface-visibility:hidden;will-change:transform,filter,opacity;transform-origin:50% 50%}
+.story.live .step .step-vis{background:var(--blue-l)}
 
 /* peças do visual (exemplos ilustrativos, sem dado real de cliente) */
 .win{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 4px rgba(16,59,96,.05),0 22px 48px rgba(16,59,96,.14);overflow:hidden;text-align:left}
@@ -409,6 +413,7 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .pillars li:nth-child(3){border-left:0;padding-left:0}
   .pillars li:nth-child(n+3){border-top:1px solid var(--line)}
   .step{grid-template-columns:minmax(0,1fr);width:86vw;gap:12px}
+  .story.live .step{width:80vw}
   .step-txt{order:0;padding:0 4px 4px}
   .step-vis{height:clamp(200px,30vh,280px);padding:12px}
   .step-vis>*{zoom:.78}
@@ -443,6 +448,11 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .step-txt p{font-size:.92rem}
   .step-txt .risk{font-size:.84rem;margin-top:10px}
   .hs-head .h2{font-size:1.6rem}
+  .story.live .hs-head .h2{font-size:1.3rem;margin-top:8px}
+  .story.live .hs-head .tag{display:none}
+  .story.live .step-vis{height:clamp(170px,24vh,220px)}
+  .story.live .step{padding:14px}
+  .story.live .step-txt .risk{display:none}
   .fan img{width:32px}
   .fan div{font-size:.64rem;padding:10px 2px}
   footer .grid{grid-template-columns:minmax(0,1fr)}

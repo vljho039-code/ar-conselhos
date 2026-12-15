@@ -188,20 +188,12 @@
     const stepN = $('stepN');
     const N = steps.length;
     story.classList.add('live');
-    /* distância lateral = quanto falta para a última etapa encostar na margem direita;
-       a seção ganha essa mesma altura de rolagem vertical */
-    let dist = 0, c0 = 0, c1 = 0;
-    const measure = () => {
-      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      const last = steps[N - 1];
-      dist = Math.max(0, last.offsetLeft + last.offsetWidth + padL - track.clientWidth);
-      c0 = steps[0].offsetLeft + steps[0].offsetWidth / 2;
-      c1 = last.offsetLeft + last.offsetWidth / 2;
-      story.style.setProperty('--h', Math.round(innerHeight + dist * 1.1) + 'px');
-    };
+    /* cada etapa ganha ~70% de uma tela de rolagem */
+    const measure = () => story.style.setProperty('--h', Math.round(innerHeight * (1 + (N - 1) * .72)) + 'px');
     measure();
     addEventListener('resize', measure);
-    addEventListener('load', measure);
+    /* inclinação leve do cartão da frente seguindo o mouse */
+    let mx = 0, my = 0;
     const set = (el, k, v) => { if (el._c === undefined) el._c = {}; if (el._c[k] !== v) { el._c[k] = v; el.style.setProperty(k, v); } };
 
     let raf = 0;
@@ -230,25 +222,39 @@
         });
       }
 
-      /* rolagem lateral: a rolagem vertical vira deslize; a etapa em foco fica inteira e as vizinhas recuam um pouco */
+      /* carrossel 3D: a rolagem gira o carrossel e para um instante em cada etapa */
       const r = story.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0) {
         const p = clamp(-r.top / Math.max(1, r.height - vh));
-        set(track, '--x', (-p * dist).toFixed(1) + 'px');
-        const focus = c0 + (c1 - c0) * p;
+        const raw = p * (N - 1), base = Math.min(Math.floor(raw), N - 2), f = raw - base;
+        const g = clamp((f - .18) / .64), s = base + g * g * (3 - 2 * g);
+        const w = steps[0].offsetWidth;
         steps.forEach((el, i) => {
-          const c = el.offsetLeft + el.offsetWidth / 2;
-          const a = clamp(1 - Math.abs(c - focus) / (el.offsetWidth * .9));
-          const e = a * a * (3 - 2 * a);
-          set(el, '--k', (.94 + .06 * e).toFixed(4));
-          set(el, '--op', (.45 + .55 * e).toFixed(3));
-          set(vis[i], '--vy', ((1 - e) * 26).toFixed(1) + 'px');
+          const d = i - s, a = Math.abs(d), sg = Math.sign(d), n = Math.min(a, 1);
+          const x = sg * (w * .6 * n + w * .085 * Math.max(0, a - 1));
+          const z = -260 * n - 90 * Math.max(0, a - 1) + (1 - n) * 30;
+          const ry = sg * 42 * n;
+          const near = 1 - n;
+          const tilt = near > .01 ? ` rotateX(${(-my * 3 * near).toFixed(2)}deg) rotateY(${(ry + mx * 4 * near).toFixed(2)}deg)` : ` rotateY(${ry.toFixed(2)}deg)`;
+          const t = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px)${tilt}`;
+          if (el._t !== t) { el._t = t; el.style.transform = t; }
+          const bl = Math.min(a, 2) * 2.6;
+          const fl = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+          if (el._f !== fl) { el._f = fl; el.style.filter = fl; }
+          set(el, 'opacity', a > 3.2 ? '0' : clamp(1 - Math.max(0, a - .6) * .32).toFixed(3));
+          set(el, 'z-index', String(100 - Math.round(a * 10)));
+          el.style.pointerEvents = a < .5 ? '' : 'none';
         });
-        const s = p * (N - 1);
         bits.forEach((b, i) => set(b, '--f', clamp(s - i + 1).toFixed(3)));
         stepN.textContent = `${pad(Math.round(s) + 1)} / ${pad(N)}`;
       }
     };
+    story.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2;
+      onScroll();
+    });
+    story.addEventListener('pointerleave', () => { mx = my = 0; onScroll(); });
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
