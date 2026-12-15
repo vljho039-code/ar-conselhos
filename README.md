@@ -45,6 +45,21 @@ Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles
 Qualquer hospedagem estática serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages ou o servidor atual da AR).
 É só enviar a pasta inteira e apontar o domínio. Não há build.
 
+## Direção de arte (v2, 15/12/2026)
+
+Reestruturada para fugir do visual genérico (cards, pílulas, ícones em círculo, tudo com o mesmo peso),
+seguindo `AI_Slop_Web_Design.md` e `Manual_Teorico_Design_Percepcao_Cognicao_UX.md`.
+
+- **Base escura no azul-marinho da marca** (#061626 a #0b2a47), com seções claras onde há leitura longa ou ação (caso, FAQ, formulário).
+- **O amarelo é a única luz:** botão de ação, número do prazo, foco atrás do laudo e a faixa do selo. Nada mais é amarelo.
+- **Tipografia editorial:** títulos grandes em Poppins 800 com espaçamento apertado; números como elementos gráficos (prazo, −71,94%).
+- **Agrupar por linha e espaço, não por caixa.** Só há caixa onde existe um objeto real: o laudo e o formulário.
+- **Comparação print × laudo é uma tabela de verdade** (pergunta da defesa × resposta).
+- **A frase do diferencial acende palavra por palavra** conforme a leitura (desligado para quem pede menos movimento; leitores de tela recebem a frase inteira).
+- **Índices 01 a 05** só nas seções do menu, para orientar.
+- **Imagens:** nenhuma por enquanto. Regra: só entra imagem que explique algo, e só com aprovação.
+  Os prints do portal em `05 - AR NEWS 2026 (SITE)/referencias/portal` têm dados reais de clientes e não podem ser usados como estão.
+
 ## O que mudou em relação ao artefato
 
 - Copy nova: hero, botão principal com microcopy, urgência, diferencial, promessas corrigidas

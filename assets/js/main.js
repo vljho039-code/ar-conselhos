@@ -95,16 +95,44 @@
     const ms = Math.max(0, end - Date.now());
     const d = Math.floor(ms / 864e5);
     $('d').textContent = d; $('dTxt').textContent = d;
-    $('h').textContent = pad(Math.floor(ms % 864e5 / 36e5)) + ' h';
-    $('m').textContent = pad(Math.floor(ms % 36e5 / 6e4)) + ' min';
-    $('s').textContent = pad(Math.floor(ms % 6e4 / 1e3)) + ' s';
+    $('h').textContent = pad(Math.floor(ms % 864e5 / 36e5));
+    $('m').textContent = pad(Math.floor(ms % 36e5 / 6e4));
+    $('s').textContent = pad(Math.floor(ms % 6e4 / 1e3));
+    /* régua do ano: quanto de 2026 já passou até o prazo */
+    const y0 = new Date('2026-01-01T00:00:00-03:00').getTime();
+    $('yearBar').style.transform = `scaleX(${Math.min(1, (Date.now() - y0) / (end - y0)).toFixed(4)})`;
     if (!ms) { $('countLabel').textContent = 'Prazo encerrado'; $('countSr').textContent = 'O prazo de 31/12 terminou.'; return false; }
     return true;
   }
   if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 
   /* ---------- animações que só revelam estado (o texto já está na página) ---------- */
-  const doc = $('doc'), bars = $('bars'), steps = $('steps'), tl = $('tl');
+  const doc = $('doc'), bars = $('bars'), steps = $('steps'), tl = $('tl'), mf = $('manifesto');
+  if (reduce) document.body.classList.add('reduce');
+
+  /* frase do diferencial: cada palavra acende conforme a leitura avança na rolagem */
+  const words = [];
+  if (!reduce) {
+    const wrapWords = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.append(t); return; }
+            const s = document.createElement('span');
+            s.className = 'w' + (node.classList && node.classList.contains('key') ? ' key' : '');
+            s.textContent = t; frag.append(s); words.push(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrapWords(n);
+      });
+    };
+    mf.setAttribute('aria-label', mf.textContent.replace(/\s+/g, ' ').trim());
+    wrapWords(mf);
+    [...mf.children].forEach(c => c.setAttribute('aria-hidden', 'true'));
+  }
+
   if (!reduce && 'IntersectionObserver' in window) {
     doc.classList.add('pre'); bars.classList.add('pre');
     steps.style.setProperty('--p', 0);
@@ -112,23 +140,29 @@
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       if (e.target === doc) {
-        const icons = doc.querySelectorAll('.row i');
+        const rows = doc.querySelectorAll('li');
+        rows.forEach((li, i) => { li.style.transitionDelay = (i * .2) + 's'; });
+        doc.querySelector('.seal').style.setProperty('--d', (rows.length * .2) + 's');
         doc.classList.remove('pre');
-        icons.forEach((ic, i) => { ic.style.transitionDelay = (i * .22) + 's'; });
-        doc.querySelector('.seal').style.transitionDelay = (icons.length * .22) + 's';
       } else if (e.target === steps) steps.style.setProperty('--p', 1);
       else e.target.classList.remove('pre');
     }), { threshold: .35 });
     [doc, bars, steps].forEach(el => io.observe(el));
     let raf = 0;
-    const line = () => {
+    const frame = () => {
       raf = 0;
       const r = tl.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
-      tl.style.setProperty('--p', p.toFixed(3));
+      tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)).toFixed(3));
+      if (words.length) {
+        const m = mf.getBoundingClientRect();
+        /* começa quando a frase entra no terço de baixo e termina quando chega ao meio da tela */
+        const p = Math.min(1, Math.max(0, (innerHeight * .85 - m.top) / (innerHeight * .45 + m.height * .5)));
+        const lit = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle('on', i < lit));
+      }
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(line); };
-    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); line();
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame();
   }
 
   /* ---------- agenda rolante ---------- */

@@ -39,7 +39,7 @@
 ]}
 </script>
 </head>
-<body>
+<body class="no-js">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <nav class="nav" id="nav" aria-label="Principal">
@@ -48,13 +48,13 @@
    <picture><source srcset="assets/img/logo-ar-escuro.webp" type="image/webp"><img class="logo" src="assets/img/logo-ar-escuro.png" alt="AR Online · Notificação Extrajudicial Multicanal" width="480" height="110"></picture>
   </a>
   <ul id="menu">
-   <li><a href="#prova">Prova</a></li>
-   <li><a href="#como-funciona">Como funciona</a></li>
-   <li><a href="#caso">Caso</a></li>
-   <li><a href="#diagnostico">Diagnóstico</a></li>
-   <li><a href="#faq">FAQ</a></li>
+   <li><a href="#prova"><span>01</span>Prova</a></li>
+   <li><a href="#como-funciona"><span>02</span>Como funciona</a></li>
+   <li><a href="#caso"><span>03</span>Caso</a></li>
+   <li><a href="#diagnostico"><span>04</span>Diagnóstico</a></li>
+   <li><a href="#faq"><span>05</span>FAQ</a></li>
   </ul>
-  <a class="btn nav-cta" href="#diagnostico" data-track="cta_nav">Agendar diagnóstico</a>
+  <a class="btn" href="#diagnostico" data-track="cta_nav">Agendar diagnóstico</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -62,203 +62,210 @@
 </nav>
 
 <main id="conteudo">
+
+<!-- 00 · topo -->
 <header class="hero" id="topo">
- <div class="wrap hgrid">
+ <div class="wrap">
   <div>
-   <p class="kicker">Conselhos profissionais · Anuidade 2021</p>
-   <h1>O prazo corre. <span>A prova precisa chegar antes.</span></h1>
+   <h1 class="display">O prazo corre. <span>A prova precisa chegar antes.</span></h1>
    <p class="lead">Notificação extrajudicial multicanal com prova de envio, entrega e leitura, para o conselho cobrar com segurança jurídica e reduzir risco de nulidade.</p>
    <div class="btns" id="heroBtns">
     <a class="btn" href="#diagnostico" data-track="cta_hero">Agendar diagnóstico gratuito</a>
-    <a class="btn ghost" href="#prova">Como a prova é feita</a>
+    <a class="btn quiet" href="#prova">Como a prova é feita</a>
    </div>
    <p class="cta-note">Conversa de 30 minutos, online, com o nosso time de inteligência.</p>
   </div>
-  <div class="stage">
-   <div class="paper" aria-hidden="true"><b>RELATÓRIO TÉCNICO DIGITAL</b><i></i><i></i><i></i><i></i><i></i><em>ICP-BRASIL</em></div>
-   <div class="count" id="count">
-    <p class="sr-only" id="countSr">Faltam <span id="dTxt">--</span> dias para 31/12.</p>
-    <p class="label" id="countLabel" aria-hidden="true">Faltam</p>
-    <div class="days" aria-hidden="true"><b id="d">--</b><span>dias para<br>31/12</span></div>
-    <div class="hms" aria-hidden="true"><span id="h">--</span><span id="m">--</span><span id="s">--</span></div>
-    <p class="note">O marco e as exceções de cada caso devem ser confirmados pelo jurídico do conselho.</p>
+  <aside class="deadline" aria-labelledby="countSr">
+   <p class="sr-only" id="countSr">Faltam <span id="dTxt">--</span> dias para 31/12.</p>
+   <div aria-hidden="true">
+    <p class="lbl" id="countLabel">Faltam</p>
+    <b class="big num" id="d">--</b>
+    <span class="unit">dias para 31/12</span>
+    <p class="clock num"><span><b id="h">--</b> h</span><span><b id="m">--</b> min</span><span><b id="s">--</b> s</span></p>
+    <div class="track-year" title="Quanto de 2026 já passou"><i id="yearBar"></i><em></em></div>
    </div>
-  </div>
+   <p class="note">O marco e as exceções de cada caso devem ser confirmados pelo jurídico do conselho.</p>
+  </aside>
  </div>
 </header>
 
 <section class="trust" aria-labelledby="t-trust">
  <div class="wrap">
-  <h2 id="t-trust">Quem já comprova com a AR Online · atestados de capacidade técnica</h2>
-  <div class="clients">
-   <div class="client"><b>SPC Brasil</b><span>28.940.845 comunicações · 2023 a 2025</span></div>
-   <div class="client"><b>CRA-RJ</b><span>92.708 comunicações · 2024 a 2025</span></div>
-   <div class="client"><b>CDL Vitória</b><span>16.849 comunicações · 2018 a 2025</span></div>
-   <div class="client"><b>CRO-AM</b><span><a href="#caso">Custo 71,94% menor · ver o caso</a></span></div>
-  </div>
+  <h2 id="t-trust">Quem já comprova com a AR Online, segundo atestados de capacidade técnica</h2>
+  <p class="c"><b>SPC Brasil</b><span class="num">28.940.845 comunicações</span><span>2023 a 2025</span></p>
+  <p class="c"><b>CRA-RJ</b><span class="num">92.708 comunicações</span><span>2024 a 2025</span></p>
+  <p class="c"><b>CDL Vitória</b><span class="num">16.849 comunicações</span><span>2018 a 2025</span></p>
+  <p class="c"><b>CRO-AM</b><span>Custo 71,94% menor</span><a class="arrow" href="#caso">Ver o caso</a></p>
  </div>
 </section>
 
-<section class="band" id="prova" aria-labelledby="t-prova">
+<!-- 01 · prova -->
+<section class="sec" id="prova" aria-labelledby="t-prova">
  <div class="wrap">
-  <p class="kicker">O diferencial</p>
-  <h2 class="mt" id="t-prova">O problema nunca foi o canal. É a prova.</h2>
-  <p class="lead">Print mostra uma tela. O laudo AR Online registra canal, data e hora, entrega, leitura quando disponível, hash e trilha de auditoria para juntada.</p>
-  <div class="vs">
-   <div class="card weak">
-    <h3>Print ou aviso simples</h3>
-    <ul>
-     <li><span class="mk no" aria-hidden="true">–</span>Mostra uma tela, no máximo que algo chegou</li>
-     <li><span class="mk no" aria-hidden="true">–</span>Não diz o que foi enviado</li>
-     <li><span class="mk no" aria-hidden="true">–</span>Não identifica canal, data e hora com segurança</li>
-     <li><span class="mk no" aria-hidden="true">–</span>Fácil de contestar</li>
-    </ul>
-   </div>
-   <div class="card strong">
-    <h3>Laudo AR Online</h3>
-    <ul>
-     <li><span class="mk yes" aria-hidden="true">✓</span>Canal, data e hora de cada envio</li>
-     <li><span class="mk yes" aria-hidden="true">✓</span>Entrega e leitura, quando disponível</li>
-     <li><span class="mk yes" aria-hidden="true">✓</span>Hash do conteúdo e trilha de auditoria</li>
-     <li><span class="mk yes" aria-hidden="true">✓</span>Pronto para juntada ao processo</li>
-    </ul>
-   </div>
+  <p class="idx"><b>01</b> Prova</p>
+  <h2 class="h2" id="t-prova" style="margin-top:var(--s12)">O problema nunca foi o canal. É a prova.</h2>
+  <p class="manifesto" id="manifesto">Print mostra uma tela. O laudo AR Online registra <em class="key">canal,</em> <em class="key">data e hora,</em> <em class="key">entrega,</em> <em class="key">leitura</em> quando disponível, <em class="key">hash</em> e <em class="key">trilha de auditoria</em> para juntada.</p>
+
+  <div class="prova-head">
+   <p class="h3">Lado a lado, o que cada um responde quando a cobrança é contestada.</p>
   </div>
-  <blockquote>“Quanto mais inequívoco o esgotamento da via administrativa antes da execução, mais forte fica o interesse de agir, e mais a cobrança fica desenhada para reduzir risco de nulidade.”<cite>Protocolo Execução com prova que sustenta a cobrança</cite></blockquote>
+  <table class="cmp">
+   <caption class="sr-only">Comparação entre print ou aviso simples e laudo AR Online</caption>
+   <thead><tr><th scope="col">Pergunta da defesa</th><th scope="col">Print ou aviso simples</th><th scope="col">Laudo AR Online</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Chegou?</th><td data-l="Print"><span class="x" aria-hidden="true">–</span>Mostra uma tela, no máximo que algo chegou</td><td data-l="Laudo"><span class="v" aria-hidden="true">✓</span>Entrega e leitura, quando disponível</td></tr>
+    <tr><th scope="row">O que foi enviado?</th><td data-l="Print"><span class="x" aria-hidden="true">–</span>Não diz</td><td data-l="Laudo"><span class="v" aria-hidden="true">✓</span>Hash do conteúdo e dos anexos</td></tr>
+    <tr><th scope="row">Por onde e quando?</th><td data-l="Print"><span class="x" aria-hidden="true">–</span>Não identifica canal, data e hora com segurança</td><td data-l="Laudo"><span class="v" aria-hidden="true">✓</span>Canal, data e hora de cada envio</td></tr>
+    <tr><th scope="row">Em que ordem?</th><td data-l="Print"><span class="x" aria-hidden="true">–</span>Fácil de contestar</td><td data-l="Laudo"><span class="v" aria-hidden="true">✓</span>Trilha de auditoria, pronta para juntada</td></tr>
+   </tbody>
+  </table>
+
+  <figure class="quote">
+   <figcaption><cite>Protocolo Execução com prova que sustenta a cobrança</cite></figcaption>
+   <blockquote>“Quanto mais inequívoco o esgotamento da via administrativa antes da execução, mais forte fica o interesse de agir, e mais a cobrança fica desenhada para reduzir risco de nulidade.”</blockquote>
+  </figure>
  </div>
 </section>
 
-<section class="band navy" aria-labelledby="t-laudo">
+<!-- laudo -->
+<section class="sec laudo-sec" aria-labelledby="t-laudo">
+ <div class="grid-bg" aria-hidden="true"></div>
+ <div class="glow" aria-hidden="true"></div>
  <div class="wrap">
-  <p class="kicker">Evidência digital</p>
-  <h2 class="mt" id="t-laudo">Da mensagem ao laudo, linha a linha</h2>
-  <div class="laudo">
+  <div class="side">
+   <h2 id="t-laudo">Da mensagem ao laudo, linha a linha.</h2>
+   <p>Cada linha responde a uma pergunta que a defesa costuma fazer.</p>
+  </div>
+  <div class="doc-col">
    <div class="doc" id="doc">
-    <div class="h">RELATÓRIO TÉCNICO DIGITAL · EXEMPLO ILUSTRATIVO</div>
-    <ul class="rows">
-     <li class="row"><i aria-hidden="true">✓</i><div><b>Canal e ID da mensagem</b><span>De qual comunicação estamos falando? Cada envio tem identificação individual por canal.</span></div></li>
-     <li class="row"><i aria-hidden="true">✓</i><div><b>Data e hora</b><span>Quando aconteceu? Carimbo do tempo vinculado a cada evento.</span></div></li>
-     <li class="row"><i aria-hidden="true">✓</i><div><b>Entrega e leitura</b><span>Chegou? Foi lida? Evento de entrega e, quando o canal permite, de leitura.</span></div></li>
-     <li class="row"><i aria-hidden="true">✓</i><div><b>Hash</b><span>O que foi enviado é exatamente isto? A impressão digital do conteúdo e dos anexos.</span></div></li>
-     <li class="row"><i aria-hidden="true">✓</i><div><b>Trilha de auditoria</b><span>O que aconteceu, em que ordem? Linha cronológica do envio ao último evento.</span></div></li>
-    </ul>
-    <p class="seal">PROVA QUE FECHA O CICLO<small>envio, entrega e leitura</small></p>
+    <p class="hd"><span>Relatório técnico digital</span><span>Exemplo ilustrativo</span></p>
+    <ol>
+     <li><span class="n">01</span><div><b>Canal e ID da mensagem</b><span>De qual comunicação estamos falando? Cada envio tem identificação individual por canal.</span></div></li>
+     <li><span class="n">02</span><div><b>Data e hora</b><span>Quando aconteceu? Carimbo do tempo vinculado a cada evento.</span></div></li>
+     <li><span class="n">03</span><div><b>Entrega e leitura</b><span>Chegou? Foi lida? Evento de entrega e, quando o canal permite, de leitura.</span></div></li>
+     <li><span class="n">04</span><div><b>Hash</b><span>O que foi enviado é exatamente isto? A impressão digital do conteúdo e dos anexos.</span></div></li>
+     <li><span class="n">05</span><div><b>Trilha de auditoria</b><span>O que aconteceu, em que ordem? Linha cronológica do envio ao último evento.</span></div></li>
+    </ol>
+    <p class="seal">PROVA QUE FECHA O CICLO <small>envio, entrega e leitura</small></p>
    </div>
-   <div class="why">
-    <h3>Cada linha responde a uma pergunta que a defesa costuma fazer.</h3>
-    <p>Com as cinco respondidas, o conselho junta o laudo ao processo administrativo ou à execução, e a alegação de ofício vazio ou fraudulento perde a base.</p>
-   </div>
+  </div>
+  <div class="side r">
+   <p>Com as cinco respondidas, o conselho junta o laudo ao processo administrativo ou à execução, e a alegação de ofício vazio ou fraudulento perde a base.</p>
   </div>
  </div>
 </section>
 
-<section class="band white" id="como-funciona" aria-labelledby="t-ciclo">
- <div class="wrap cycle">
-  <div class="intro">
-   <p class="kicker">Como funciona</p>
-   <h2 class="mt" id="t-ciclo">Uma comunicação crítica tem sete etapas</h2>
-   <p class="lead">Quando uma delas fica desconectada, o conselho assume parte do risco operacional.</p>
+<!-- 02 · como funciona -->
+<section class="sec" id="como-funciona" aria-labelledby="t-ciclo">
+ <div class="wrap">
+  <p class="idx"><b>02</b> Como funciona</p>
+  <div class="cycle">
+   <div class="intro">
+    <h2 class="h2" id="t-ciclo">Uma comunicação crítica tem sete etapas.</h2>
+    <p>Quando uma delas fica desconectada, o conselho assume parte do risco operacional.</p>
+   </div>
+   <ol class="tl" id="tl">
+    <li><span class="n" aria-hidden="true">01</span><div><small>Base</small><h3 class="h3">Partir de uma base confiável</h3><p>Dados desatualizados geram tentativa frustrada, retrabalho, custo e atraso. Qualificar a base aumenta as chances de localização.</p><p class="risk">Pergunta de negócio: quanto do custo atual nasce de dados incompletos?</p></div></li>
+    <li><span class="n" aria-hidden="true">02</span><div><small>Enriquecer</small><h3 class="h3">Normalizador de contatos</h3><p>Contatos válidos seguem, os corrigidos voltam ao fluxo e os inválidos são barrados com motivo.</p><p class="risk">Risco evitado: envio para contato que não existe.</p></div></li>
+    <li><span class="n" aria-hidden="true">03</span><div><small>Comunicar</small><h3 class="h3">Mais de um canal por notificado</h3><p>E-mail, SMS, WhatsApp, voz e carta, com remetente autenticado e conteúdo neutro e objetivo.</p><p class="risk">Risco evitado: depender de um canal só.</p></div></li>
+    <li><span class="n" aria-hidden="true">04</span><div><small>Entregar</small><h3 class="h3">Entrega com evento registrado</h3><p>Cada tentativa e cada evento de entrega ficam registrados, com acompanhamento em tempo real.</p><p class="risk">Risco evitado: não saber se chegou.</p></div></li>
+    <li><span class="n" aria-hidden="true">05</span><div><small>Comprovar</small><h3 class="h3">Laudo para juntada</h3><p>Relatório técnico com carimbo do tempo, hash e trilha de auditoria, pronto para anexar a um processo administrativo ou a uma execução.</p><p class="risk">Risco evitado: alegação de ofício vazio ou fraudulento.</p></div></li>
+    <li><span class="n" aria-hidden="true">06</span><div><small>Guardar</small><h3 class="h3">Guarda estruturada</h3><p>Integridade documental e histórico centralizado das evidências.</p><p class="risk">Risco evitado: a prova existir e ninguém achar.</p></div></li>
+    <li><span class="n" aria-hidden="true">07</span><div><small>Recuperar</small><h3 class="h3">Recuperação sob demanda</h3><p>A equipe localiza a evidência quando a Justiça ou o contribuinte pedir, sem depender do TI.</p><p class="risk">Risco evitado: perder prazo procurando documento.</p></div></li>
+   </ol>
   </div>
-  <ol class="tl" id="tl">
-   <li><span class="n" aria-hidden="true">1</span><h3><small>Base</small>Partir de uma base confiável</h3><p>Dados desatualizados geram tentativa frustrada, retrabalho, custo e atraso. Qualificar a base aumenta as chances de localização.</p><span class="risk">Pergunta de negócio: quanto do custo atual nasce de dados incompletos?</span></li>
-   <li><span class="n" aria-hidden="true">2</span><h3><small>Enriquecer</small>Normalizador de contatos</h3><p>Contatos válidos seguem, os corrigidos voltam ao fluxo e os inválidos são barrados com motivo.</p><span class="risk">Risco evitado: envio para contato que não existe.</span></li>
-   <li><span class="n" aria-hidden="true">3</span><h3><small>Comunicar</small>Mais de um canal por notificado</h3><p>E-mail, SMS, WhatsApp, voz e carta, com remetente autenticado e conteúdo neutro e objetivo.</p><span class="risk">Risco evitado: depender de um canal só.</span></li>
-   <li><span class="n" aria-hidden="true">4</span><h3><small>Entregar</small>Entrega com evento registrado</h3><p>Cada tentativa e cada evento de entrega ficam registrados, com acompanhamento em tempo real.</p><span class="risk">Risco evitado: não saber se chegou.</span></li>
-   <li><span class="n" aria-hidden="true">5</span><h3><small>Comprovar</small>Laudo para juntada</h3><p>Relatório técnico com carimbo do tempo, hash e trilha de auditoria, pronto para anexar a um processo administrativo ou a uma execução.</p><span class="risk">Risco evitado: alegação de ofício vazio ou fraudulento.</span></li>
-   <li><span class="n" aria-hidden="true">6</span><h3><small>Guardar</small>Guarda estruturada</h3><p>Integridade documental e histórico centralizado das evidências.</p><span class="risk">Risco evitado: a prova existir e ninguém achar.</span></li>
-   <li><span class="n" aria-hidden="true">7</span><h3><small>Recuperar</small>Recuperação sob demanda</h3><p>A equipe localiza a evidência quando a Justiça ou o contribuinte pedir, sem depender do TI.</p><span class="risk">Risco evitado: perder prazo procurando documento.</span></li>
-  </ol>
+
+  <div class="regua">
+   <div class="regua-head">
+    <h2 class="h2" id="t-regua" style="font-size:clamp(1.8rem,3.6vw,3rem)">Régua de cobrança: cinco etapas, cada uma com prova.</h2>
+    <p>Do dado tratado ao laudo, a cobrança anda numa ordem que o conselho consegue demonstrar depois.</p>
+   </div>
+   <ol class="steps" id="steps" aria-labelledby="t-regua">
+    <li><span class="k">01</span><h3 class="h3">Base tratada</h3><p>Dados sanitizados e normalizados antes do primeiro envio.</p></li>
+    <li><span class="k">02</span><h3 class="h3">Aviso de débito</h3><p>Comunicação neutra, com canal para negociar. Sem ameaça (art. 42 do CDC).</p></li>
+    <li><span class="k">03</span><h3 class="h3">Notificação</h3><p>Extrajudicial por e-mail, SMS, WhatsApp, voz ou carta.</p></li>
+    <li><span class="k">04</span><h3 class="h3">Boleto junto</h3><p>AR-Boleto anexo ou em link, para pagar na hora.</p></li>
+    <li><span class="k">05</span><h3 class="h3">Laudo</h3><p>Envio, entrega e leitura registrados: prova que fecha o ciclo.</p></li>
+   </ol>
+  </div>
  </div>
 </section>
 
-<section class="band" aria-labelledby="t-regua">
+<!-- números -->
+<section class="sec deep" aria-labelledby="t-num">
  <div class="wrap">
-  <p class="kicker">Régua de cobrança</p>
-  <h2 class="mt" id="t-regua">Cinco etapas, cada uma com prova</h2>
-  <ol class="steps" id="steps">
-   <li><span class="n" aria-hidden="true">1</span><h3>Base tratada</h3><p>Dados sanitizados e normalizados antes do primeiro envio.</p></li>
-   <li><span class="n" aria-hidden="true">2</span><h3>Aviso de débito</h3><p>Comunicação neutra, com canal para negociar. Sem ameaça (art. 42 do CDC).</p></li>
-   <li><span class="n" aria-hidden="true">3</span><h3>Notificação</h3><p>Extrajudicial por e-mail, SMS, WhatsApp, voz ou carta.</p></li>
-   <li><span class="n" aria-hidden="true">4</span><h3>Boleto junto</h3><p>AR-Boleto anexo ou em link, para pagar na hora.</p></li>
-   <li><span class="n" aria-hidden="true">5</span><h3>Laudo</h3><p>Envio, entrega e leitura registrados: prova que fecha o ciclo.</p></li>
-  </ol>
- </div>
-</section>
-
-<section class="band navy" aria-labelledby="t-num">
- <div class="wrap">
-  <p class="kicker">Números com fonte</p>
-  <h2 class="mt" id="t-num">O que os dados dizem sobre agir cedo</h2>
+  <h2 class="h2" id="t-num" style="max-width:18ch">O que os dados dizem sobre agir cedo.</h2>
   <div class="stats">
-   <div class="stat hi"><div class="v">82% → 52%</div><p>Recuperação da carteira cai depois de 21 dias de atraso.</p><span class="src">Fonte: IGR / Global, 2025</span></div>
-   <div class="stat"><div class="v">64,5%</div><p>Canal digital contra 49,6% da carta, no pós-negativação.</p><span class="src">Fonte: Serasa</span></div>
-   <div class="stat"><div class="v">5a 3m</div><p>Duração média da execução, contra 2a 11m na fase de conhecimento.</p><span class="src">Fonte: CNJ, Justiça em Números 2025</span></div>
-   <div class="stat"><div class="v">97,1%</div><p>Contatos já válidos numa remessa real de 254.237. Foram 3.731 corrigidos e 3.568 barrados com motivo.</p><span class="src">Fonte: relatório do Normalizador, 18/09/2026</span></div>
+   <div class="stat"><span class="v">82% → 52%</span><p>Recuperação da carteira cai depois de 21 dias de atraso.</p><span class="src">Fonte: IGR / Global, 2025</span></div>
+   <div class="stat"><span class="v">64,5%</span><p>Canal digital contra 49,6% da carta, no pós-negativação.</p><span class="src">Fonte: Serasa</span></div>
+   <div class="stat"><span class="v">5a 3m</span><p>Duração média da execução, contra 2a 11m na fase de conhecimento.</p><span class="src">Fonte: CNJ, Justiça em Números 2025</span></div>
+   <div class="stat"><span class="v">97,1%</span><p>Contatos já válidos numa remessa real de 254.237. Foram 3.731 corrigidos e 3.568 barrados com motivo.</p><span class="src">Fonte: relatório do Normalizador, 18/09/2026</span></div>
   </div>
  </div>
 </section>
 
-<section class="band white" id="caso" aria-labelledby="t-caso">
+<!-- 03 · caso -->
+<section class="sec light" id="caso" aria-labelledby="t-caso">
  <div class="wrap">
-  <div class="ba">
+  <p class="idx"><b>03</b> Caso · CRO-AM</p>
+  <p class="giant" aria-hidden="true">−71,94%</p>
+  <div class="case">
    <div>
-    <p class="kicker">Caso · CRO-AM</p>
-    <h2 class="mt" id="t-caso">O mesmo volume de comunicação, com menos de um terço do custo</h2>
-    <p class="big">−71,94%</p>
-    <p class="lead">no custo de comunicação, com retorno do notificado em 24 a 48 horas.</p>
+    <h2 class="h3 case-t" id="t-caso"><span class="sr-only">Custo 71,94% menor: </span>O mesmo volume de comunicação, com menos de um terço do custo.</h2>
+    <p class="lead">No custo de comunicação, com retorno do notificado em 24 a 48 horas.</p>
     <span class="src">Fonte: atestado de capacidade técnica do CRO-AM</span>
    </div>
    <div class="bars" id="bars" role="img" aria-label="Antes: 100% do custo. Com a AR Online: 28,06% do custo.">
-    <div class="bar"><div>Antes <span>100% do custo</span></div><div class="track"><i style="width:100%"></i></div></div>
-    <div class="bar now"><div>Com a AR Online <span>28,06% do custo</span></div><div class="track"><i style="width:28.06%"></i></div></div>
+    <div class="bar"><div class="row">Antes <span>100% do custo</span></div><div class="track"><i style="width:100%"></i></div></div>
+    <div class="bar now"><div class="row">Com a AR Online <span>28,06% do custo</span></div><div class="track"><i style="width:28.06%"></i></div></div>
     <p class="note">A cada R$ 100 que o conselho gastava com comunicação, passou a gastar R$ 28,06.</p>
    </div>
   </div>
   <!-- DEPOIMENTO: publicar só com texto real e autorizado (nome, cargo e conselho).
        Para ativar, remova os marcadores de comentário em volta do bloco abaixo e preencha.
   <figure class="testimonial">
+   <figcaption><b>Nome Sobrenome</b><br>Cargo · Conselho</figcaption>
    <blockquote>“Texto aprovado pelo cliente.”</blockquote>
-   <figcaption><b>Nome Sobrenome</b> · Cargo · Conselho</figcaption>
   </figure>
   -->
- </div>
-</section>
 
-<section class="band" aria-labelledby="t-plano">
- <div class="wrap">
-  <p class="kicker">Implantação</p>
-  <h2 class="mt" id="t-plano">Plano de retomada em 30 dias</h2>
-  <p class="lead">Com Customer Success dedicado, tecnologia, jurídico e marketing. A equipe do conselho ainda recebe a trilha da Uni-AR para dominar a plataforma e a leitura do laudo.</p>
-  <div class="weeks">
-   <div class="week"><div class="t">Semana 1</div><div class="g"><i style="width:25%"></i></div><h3>Diagnóstico</h3><p>Volumetria, motivo da parada e revisão técnica da integração.</p></div>
-   <div class="week"><div class="t">Semana 2</div><div class="g"><i style="width:50%"></i></div><h3>Configuração</h3><p>Base normalizada, régua montada e modelos aprovados.</p></div>
-   <div class="week"><div class="t">Semana 3</div><div class="g"><i style="width:75%"></i></div><h3>Disparos</h3><p>Envios reiniciados com acompanhamento diário do CS.</p></div>
-   <div class="week"><div class="t">Semana 4</div><div class="g"><i style="width:100%"></i></div><h3>Gestão</h3><p>Relatório de entrega, ajustes e próximos ciclos.</p></div>
+  <div class="plan">
+   <div class="intro">
+    <h2 class="h2" style="font-size:clamp(1.8rem,3.6vw,3rem)">Plano de retomada em 30 dias.</h2>
+    <p>Com Customer Success dedicado, tecnologia, jurídico e marketing. A equipe do conselho ainda recebe a trilha da Uni-AR para dominar a plataforma e a leitura do laudo.</p>
+   </div>
+   <ol class="weeks">
+    <li><span class="k">Semana 1</span><h3 class="h3">Diagnóstico</h3><p>Volumetria, motivo da parada e revisão técnica da integração.</p></li>
+    <li><span class="k">Semana 2</span><h3 class="h3">Configuração</h3><p>Base normalizada, régua montada e modelos aprovados.</p></li>
+    <li><span class="k">Semana 3</span><h3 class="h3">Disparos</h3><p>Envios reiniciados com acompanhamento diário do CS.</p></li>
+    <li><span class="k">Semana 4</span><h3 class="h3">Gestão</h3><p>Relatório de entrega, ajustes e próximos ciclos.</p></li>
+   </ol>
   </div>
  </div>
 </section>
 
-<section class="band final" id="diagnostico" aria-labelledby="t-diag">
- <div class="wrap agrid">
+<!-- 04 · diagnóstico -->
+<section class="sec diag" id="diagnostico" aria-labelledby="t-diag">
+ <div class="wrap">
   <div>
-   <p class="kicker">Diagnóstico gratuito · 30 minutos · online</p>
-   <h2 class="mt" id="t-diag">Cobre com prova. Não dê margem para a dívida virar contra você.</h2>
+   <p class="idx"><b>04</b> Diagnóstico gratuito</p>
+   <h2 class="h2" id="t-diag">Cobre com prova. Não dê margem para a dívida virar contra você.</h2>
    <p class="lead">Diagnóstico gratuito de 30 minutos, online, com o nosso time de inteligência. Você sai com:</p>
-   <ul class="gets">
-    <li><span class="mk" aria-hidden="true">✓</span>Leitura da sua base</li>
-    <li><span class="mk" aria-hidden="true">✓</span>Canais recomendados</li>
-    <li><span class="mk" aria-hidden="true">✓</span>Estimativa de custo por notificação</li>
-    <li><span class="mk" aria-hidden="true">✓</span>Próximos passos</li>
-   </ul>
+   <ol class="gets">
+    <li><span>01</span>Leitura da sua base</li>
+    <li><span>02</span>Canais recomendados</li>
+    <li><span>03</span>Estimativa de custo por notificação</li>
+    <li><span>04</span>Próximos passos</li>
+   </ol>
    <div class="offer">
-    <h3>Como contratar</h3>
+    <h3 class="h3">Como contratar</h3>
     <p>Modelo por créditos ou plano, conforme volume. No diagnóstico, estimativa transparente por canal, sem taxa escondida.</p>
    </div>
-   <p class="sign">Atendimento: <b>Lilian</b> · <a href="mailto:lilian@ar-online.com.br">lilian@ar-online.com.br</a> · <a href="tel:+5517992291121">(17) 99229-1121</a></p>
+   <p class="sign">Atendimento: Lilian · <a href="mailto:lilian@ar-online.com.br">lilian@ar-online.com.br</a> · <a href="tel:+5517992291121">(17) 99229-1121</a></p>
   </div>
 
   <div class="book" id="book">
-   <h3>Escolha um horário e confirme pelo WhatsApp</h3>
+   <h3 class="ttl">Escolha um horário e confirme pelo WhatsApp</h3>
    <p class="sub">O horário fica reservado após nossa confirmação. Horário de Brasília.</p>
 
    <fieldset>
@@ -274,8 +281,7 @@
     <div class="fields">
      <div class="field full"><label for="bNome">Nome</label><input id="bNome" autocomplete="name" required></div>
      <div class="field"><label for="bConselho">Conselho</label><input id="bConselho" placeholder="Ex.: CRO" autocomplete="organization" required></div>
-     <div class="field"><label for="bUf">UF</label>
-      <select id="bUf" required><option value="">Selecione</option></select></div>
+     <div class="field"><label for="bUf">UF</label><select id="bUf" required><option value="">Selecione</option></select></div>
     </div>
    </fieldset>
 
@@ -287,20 +293,20 @@
 
    <div class="after" id="after" hidden>
     <p><b>Pronto, recebemos seu pedido no WhatsApp.</b> Assim que confirmarmos o horário por lá, adicione à sua agenda:</p>
-    <div class="row2">
+    <div class="links">
      <a id="gcal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Google Agenda</a>
      <a id="ics" href="#" download="diagnostico-ar-online.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Outlook / Apple (.ics)</a>
     </div>
    </div>
 
-   <div class="alt">
+   <div class="links alt">
     <a id="other" href="#" target="_blank" rel="noopener">Nenhum serve? Pedir outro horário</a>
     <button type="button" id="formToggle" aria-expanded="false" aria-controls="leadForm">Prefere não usar WhatsApp?</button>
    </div>
 
    <form class="lead-form" id="leadForm" hidden novalidate>
     <p class="sub"><b>Deixe seu contato e retornamos por e-mail ou telefone.</b></p>
-    <div class="fields" style="margin-top:12px">
+    <div class="fields" style="margin-top:var(--s3)">
      <div class="field"><label for="fNome">Nome</label><input id="fNome" name="nome" autocomplete="name" required></div>
      <div class="field"><label for="fConselho">Conselho e UF</label><input id="fConselho" name="conselho" placeholder="Ex.: CRO-AM" autocomplete="organization" required></div>
      <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
@@ -308,43 +314,41 @@
     </div>
     <label class="hp" aria-hidden="true">Não preencha<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
     <label class="consent"><input type="checkbox" id="fOk" required><span>Autorizo a AR Online a usar estes dados para retornar o contato sobre o diagnóstico, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
-    <button class="btn line" type="submit" data-track="form_submit">Enviar contato</button>
+    <button class="btn outline" type="submit" data-track="form_submit">Enviar contato</button>
     <p class="status" id="fStatus" role="status"></p>
    </form>
   </div>
  </div>
 </section>
 
-<section class="band" id="faq" aria-labelledby="t-faq">
+<!-- 05 · FAQ e LGPD -->
+<section class="sec light" id="faq" aria-labelledby="t-faq">
  <div class="wrap">
-  <div class="faq-head">
-   <p class="kicker">Perguntas frequentes</p>
-   <h2 class="mt" id="t-faq">Respostas curtas</h2>
+  <p class="idx"><b>05</b> Perguntas frequentes</p>
+  <div class="faq-wrap">
+   <h2 class="h2" id="t-faq">Respostas curtas.</h2>
+   <div class="faq">
+    <details><summary>A notificação tem validade jurídica?</summary><p>Sim. Cada envio fica registrado por canal, com data, hora e eventos de entrega. A estratégia de uso da prova é definida pelo jurídico do conselho.</p></details>
+    <details><summary>Quais canais posso usar?</summary><p>E-mail, SMS, WhatsApp, voz e carta, conforme a contratação.</p></details>
+    <details><summary>Integra com o nosso sistema? Como importo a base?</summary><p>A integração e a importação da base são avaliadas no diagnóstico.</p></details>
+    <details><summary>Como o conselho contrata?</summary><p>Por licitação, dispensa ou adesão a ata, conforme o caso.</p></details>
+    <details><summary>Quanto custa?</summary><p>Depende do volume e do canal. A estimativa sai no diagnóstico.</p></details>
+    <details><summary>Como ficam os dados pessoais?</summary><p>São tratados conforme a LGPD, com finalidade, segurança e retenção definidas em contrato.</p></details>
+   </div>
   </div>
-  <div class="faq">
-   <details><summary>A notificação tem validade jurídica?</summary><p>Sim. Cada envio fica registrado por canal, com data, hora e eventos de entrega. A estratégia de uso da prova é definida pelo jurídico do conselho.</p></details>
-   <details><summary>Quais canais posso usar?</summary><p>E-mail, SMS, WhatsApp, voz e carta, conforme a contratação.</p></details>
-   <details><summary>Integra com o nosso sistema? Como importo a base?</summary><p>A integração e a importação da base são avaliadas no diagnóstico.</p></details>
-   <details><summary>Como o conselho contrata?</summary><p>Por licitação, dispensa ou adesão a ata, conforme o caso.</p></details>
-   <details><summary>Quanto custa?</summary><p>Depende do volume e do canal. A estimativa sai no diagnóstico.</p></details>
-   <details><summary>Como ficam os dados pessoais?</summary><p>São tratados conforme a LGPD, com finalidade, segurança e retenção definidas em contrato.</p></details>
-  </div>
- </div>
-</section>
 
-<section class="band white" id="lgpd" aria-labelledby="t-lgpd">
- <div class="wrap lgpd">
-  <div>
-   <p class="kicker">LGPD</p>
-   <h2 class="mt" id="t-lgpd">Dados pessoais tratados com regra clara</h2>
-   <p class="lead">Notificar exige dados de pessoas. Por isso, o tratamento segue a LGPD e fica definido em contrato com o conselho.</p>
+  <div class="lgpd" id="lgpd">
+   <div class="intro">
+    <h2 class="h2" style="font-size:clamp(1.8rem,3.6vw,3rem)">Dados pessoais tratados com regra clara.</h2>
+    <p>Notificar exige dados de pessoas. Por isso, o tratamento segue a LGPD e fica definido em contrato com o conselho.</p>
+   </div>
+   <dl>
+    <div><dt>Finalidade</dt><dd>Os dados são usados só para a comunicação contratada pelo conselho.</dd></div>
+    <div><dt>Segurança</dt><dd>Acesso controlado e registro do que acontece com cada envio.</dd></div>
+    <div><dt>Retenção</dt><dd>Prazo de guarda e descarte definidos em contrato.</dd></div>
+    <div><dt>Seus direitos</dt><dd>Dúvidas e pedidos do titular pelo <a href="#rodape-lgpd">canal LGPD</a>. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</dd></div>
+   </dl>
   </div>
-  <ul>
-   <li><b>Finalidade</b><span>Os dados são usados só para a comunicação contratada pelo conselho.</span></li>
-   <li><b>Segurança</b><span>Acesso controlado e registro do que acontece com cada envio.</span></li>
-   <li><b>Retenção</b><span>Prazo de guarda e descarte definidos em contrato.</span></li>
-   <li><b>Seus direitos</b><span>Dúvidas e pedidos do titular pelo <a href="#rodape-lgpd">canal LGPD</a>. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</span></li>
-  </ul>
  </div>
 </section>
 </main>
@@ -356,7 +360,6 @@
     <picture><source srcset="assets/img/logo-ar-branca.webp" type="image/webp"><img class="logo" src="assets/img/logo-ar-branca.png" alt="AR Online" width="320" height="74" loading="lazy"></picture>
     <!-- RODAPÉ LEGAL: preencher razão social, CNPJ e endereço oficiais (os campos marcados em amarelo) -->
     <address>
-     <b>AR Online</b><br>
      <span class="todo">[Razão social]</span><br>
      CNPJ <span class="todo">[00.000.000/0000-00]</span><br>
      <span class="todo">[Endereço completo, cidade/UF, CEP]</span>
@@ -393,9 +396,10 @@
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies de mensuração" hidden>
  <p>Usamos cookies de mensuração para entender o uso desta página. Você escolhe. Detalhes na <a href="privacidade.html">política de privacidade</a>.</p>
- <div class="btns"><button class="btn" id="ckYes" type="button">Aceitar</button><button class="btn line" id="ckNo" type="button">Recusar</button></div>
+ <div class="btns"><button class="btn" id="ckYes" type="button">Aceitar</button><button class="btn outline" id="ckNo" type="button">Recusar</button></div>
 </div>
 
+<script>document.body.classList.remove('no-js')</script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js" defer></script>
