@@ -181,8 +181,8 @@
     const flows = [...document.querySelectorAll('[data-flow]')];
     const chans = [...document.querySelectorAll('#arc .chan')];
     const arc = $('arc');
-    const track = $('track');
-    const steps = [...track.children];
+    const rail = $('rail');
+    const steps = [...rail.children];
     const vis = steps.map(el => el.querySelector('.step-vis'));
     const bits = [...story.querySelectorAll('.progress i')];
     const stepN = $('stepN');
@@ -235,22 +235,20 @@
         const moving = Math.abs(sT - sC) > .0004 || Math.abs(tx - mx) > .002 || Math.abs(ty - my) > .002;
         if (!moving) sC = sT;
         const s = sC, w = steps[0].offsetWidth;
+        /* fila plana: os cartões só deslizam para o lado; quem sai do centro encolhe um pouco e borra */
+        const gap = Math.min(40, w * .05);
         steps.forEach((el, i) => {
-          const d = i - s, a = Math.abs(d), sg = Math.sign(d);
-          const n = Math.min(a, 1), e = 1 - Math.pow(1 - n, 2), far = Math.max(0, a - 1);
-          const x = sg * (w * .7 * n + w * .07 * far);
-          const z = 70 * (1 - e) - 340 * e - 140 * far;
-          const ry = sg * (48 * e + 8 * Math.min(far, 1));
-          const sc = 1.02 + .02 * (1 - e) - .14 * e - .04 * Math.min(far, 2);
-          const on = 1 - e;
-          const t = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateX(${(-my * 3.5 * on).toFixed(2)}deg) rotateY(${(ry + mx * 5 * on).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          const d = i - s, a = Math.abs(d), n = Math.min(a, 1);
+          const x = d * (w * .96 + gap);
+          const sc = 1 - .06 * n;
+          const t = `translate3d(${x.toFixed(1)}px,0,0) scale(${sc.toFixed(4)})`;
           if (el._t !== t) { el._t = t; el.style.transform = t; }
-          const bl = Math.min(e * 2.2 + far * 1.8, 5.5);
-          const fl = bl > .05 ? `blur(${bl.toFixed(2)}px) saturate(${(1 - .35 * e).toFixed(2)})` : 'none';
+          const bl = Math.min(a * 5, 7);
+          const fl = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
           if (el._f !== fl) { el._f = fl; el.style.filter = fl; }
-          set(el, 'opacity', a > 3.2 ? '0' : clamp(1 - far * .3).toFixed(3));
-          set(el, '--on', on.toFixed(3));
-          set(el, '--dim', (e * .18 + Math.min(far, 2) * .12).toFixed(3));
+          set(el, 'opacity', a > 2.2 ? '0' : clamp(1 - n * .35 - Math.max(0, a - 1) * .5).toFixed(3));
+          set(el, '--on', (1 - n).toFixed(3));
+          set(el, '--dim', '0');
           set(el, 'z-index', String(100 - Math.round(a * 10)));
           el.style.pointerEvents = a < .5 ? '' : 'none';
         });
@@ -260,12 +258,6 @@
         if (moving) onScroll();
       }
     };
-    story.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2;
-      onScroll();
-    });
-    story.addEventListener('pointerleave', () => { tx = ty = 0; onScroll(); });
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
