@@ -167,43 +167,43 @@
 </section>
 
 <!-- 02 · como funciona (scrollytelling) -->
-<section class="story" id="como-funciona" aria-labelledby="t-ciclo" style="--n:7">
+<section class="story" id="como-funciona" aria-labelledby="t-ciclo">
  <div class="stage">
-  <div class="card">
-   <div class="txt">
+  <div class="hs-head">
+   <div>
     <p class="tag"><b>02</b> Como funciona</p>
     <h2 class="h2 s" id="t-ciclo">Uma comunicação crítica tem sete etapas.</h2>
-    <p class="sub intro">Quando uma delas fica desconectada, o conselho assume parte do risco operacional.</p>
-    <ol class="steps-txt" id="stepsTxt">
-     <li class="st"><small>01 · Base</small><h3>Partir de uma base confiável</h3><p>Dados desatualizados geram tentativa frustrada, retrabalho, custo e atraso. Qualificar a base aumenta as chances de localização.</p><p class="risk">Pergunta de negócio: quanto do custo atual nasce de dados incompletos?</p></li>
-     <li class="st"><small>02 · Enriquecer</small><h3>Normalizador de contatos</h3><p>Contatos válidos seguem, os corrigidos voltam ao fluxo e os inválidos são barrados com motivo.</p><p class="risk">Risco evitado: envio para contato que não existe.</p></li>
-     <li class="st"><small>03 · Comunicar</small><h3>Mais de um canal por notificado</h3><p>E-mail, SMS, WhatsApp, voz e carta, com remetente autenticado e conteúdo neutro e objetivo.</p><p class="risk">Risco evitado: depender de um canal só.</p></li>
-     <li class="st"><small>04 · Entregar</small><h3>Entrega com evento registrado</h3><p>Cada tentativa e cada evento de entrega ficam registrados, com acompanhamento em tempo real.</p><p class="risk">Risco evitado: não saber se chegou.</p></li>
-     <li class="st"><small>05 · Comprovar</small><h3>Laudo para juntada</h3><p>Relatório técnico com carimbo do tempo, hash e trilha de auditoria, pronto para anexar a um processo administrativo ou a uma execução.</p><p class="risk">Risco evitado: alegação de ofício vazio ou fraudulento.</p></li>
-     <li class="st"><small>06 · Guardar</small><h3>Guarda estruturada</h3><p>Integridade documental e histórico centralizado das evidências.</p><p class="risk">Risco evitado: a prova existir e ninguém achar.</p></li>
-     <li class="st"><small>07 · Recuperar</small><h3>Recuperação sob demanda</h3><p>A equipe localiza a evidência quando a Justiça ou o contribuinte pedir, sem depender do TI.</p><p class="risk">Risco evitado: perder prazo procurando documento.</p></li>
-    </ol>
-    <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="stepN">01 / 07</span></div>
    </div>
-
-   <div class="vis" aria-hidden="true">
-    <div class="layer l1">
+   <p class="sub intro">Quando uma delas fica desconectada, o conselho assume parte do risco operacional.</p>
+   <div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span id="stepN">01 / 07</span></div>
+  </div>
+  <ol class="track" id="track">
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="win"><p class="wh"><b>Base recebida</b>4 de 254.237</p>
       <p class="rw">Notificado 0001 · e-mail <i class="pill ok">completo</i></p>
       <p class="rw">Notificado 0002 · celular <i class="pill warn">incompleto</i></p>
       <p class="rw">Notificado 0003 · endereço <i class="pill warn">desatualizado</i></p>
       <p class="rw">Notificado 0004 · e-mail <i class="pill ok">completo</i></p>
      </div>
+    
     </div>
-    <div class="layer l2">
+    <div class="step-txt"><small>01 · Base</small><h3>Partir de uma base confiável</h3><p>Dados desatualizados geram tentativa frustrada, retrabalho, custo e atraso. Qualificar a base aumenta as chances de localização.</p><p class="risk">Pergunta de negócio: quanto do custo atual nasce de dados incompletos?</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="win"><p class="wh"><b>Normalizador de contatos</b>Remessa de 254.237</p>
       <p class="rw">Válidos, seguem <i class="pill ok">97,1%</i></p>
       <p class="rw">Corrigidos, voltam ao fluxo <i class="pill fix">3.731</i></p>
       <p class="rw">Barrados com motivo <i class="pill no">3.568</i></p>
       <p class="meter3"><i></i><i></i><i></i></p>
      </div>
+    
     </div>
-    <div class="layer l3">
+    <div class="step-txt"><small>02 · Enriquecer</small><h3>Normalizador de contatos</h3><p>Contatos válidos seguem, os corrigidos voltam ao fluxo e os inválidos são barrados com motivo.</p><p class="risk">Risco evitado: envio para contato que não existe.</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="fan">
       <div><img src="assets/img/canais/email.webp" alt="" width="320" height="242" loading="lazy">E-mail</div>
       <div><img src="assets/img/canais/sms.webp" alt="" width="320" height="242" loading="lazy">SMS</div>
@@ -212,8 +212,12 @@
       <div><img src="assets/img/canais/carta.webp" alt="" width="320" height="242" loading="lazy">Carta</div>
      </div>
      <p class="fan-cap">Mais de um canal para o mesmo notificado</p>
+    
     </div>
-    <div class="layer l4">
+    <div class="step-txt"><small>03 · Comunicar</small><h3>Mais de um canal por notificado</h3><p>E-mail, SMS, WhatsApp, voz e carta, com remetente autenticado e conteúdo neutro e objetivo.</p><p class="risk">Risco evitado: depender de um canal só.</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="win"><p class="wh"><b>Eventos · Notificação 0042</b>tempo real</p>
       <div class="tline">
        <p class="ev">Enviado por e-mail <span>09:00:02</span></p>
@@ -223,8 +227,12 @@
        <p class="ev y">Lida <span>09:14:38</span></p>
       </div>
      </div>
+    
     </div>
-    <div class="layer l5">
+    <div class="step-txt"><small>04 · Entregar</small><h3>Entrega com evento registrado</h3><p>Cada tentativa e cada evento de entrega ficam registrados, com acompanhamento em tempo real.</p><p class="risk">Risco evitado: não saber se chegou.</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="win"><p class="wh"><b>Relatório técnico digital</b>Notificação 0042</p>
       <p class="rw">Canal e ID <span>WhatsApp · 7F2A-0042</span></p>
       <p class="rw">Data e hora <span class="num">15/12 · 09:01:10</span></p>
@@ -233,8 +241,12 @@
       <p class="rw">Trilha de auditoria <span>5 eventos</span></p>
       <p class="seal-mini">PROVA QUE FECHA O CICLO <small>envio, entrega e leitura</small></p>
      </div>
+    
     </div>
-    <div class="layer l6">
+    <div class="step-txt"><small>05 · Comprovar</small><h3>Laudo para juntada</h3><p>Relatório técnico com carimbo do tempo, hash e trilha de auditoria, pronto para anexar a um processo administrativo ou a uma execução.</p><p class="risk">Risco evitado: alegação de ofício vazio ou fraudulento.</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="pile">
       <div class="win"><p class="wh"><b>Histórico de evidências</b>Lote 10/2026</p><p class="rw">Laudos <i class="pill ok">íntegros</i></p></div>
       <div class="win"><p class="wh"><b>Histórico de evidências</b>Lote 11/2026</p><p class="rw">Laudos <i class="pill ok">íntegros</i></p></div>
@@ -244,17 +256,23 @@
        <p class="rw">Notificação 0044 <i class="pill ok">íntegro</i></p>
       </div>
      </div>
+    
     </div>
-    <div class="layer l7">
+    <div class="step-txt"><small>06 · Guardar</small><h3>Guarda estruturada</h3><p>Integridade documental e histórico centralizado das evidências.</p><p class="risk">Risco evitado: a prova existir e ninguém achar.</p></div>
+   </li>
+   <li class="step">
+    <div class="step-vis" aria-hidden="true">
      <div class="win"><p class="search">Notificação 0042<i></i></p>
       <p class="rw hit">Laudo da notificação 0042 <i class="pill ok">encontrado</i></p>
       <p class="rw">Trilha de auditoria <span>5 eventos</span></p>
       <p class="rw">Hash do conteúdo <span class="hash">a3f9 … c21e</span></p>
      </div>
+    
     </div>
-    <p class="ex">Exemplos ilustrativos</p>
-   </div>
-  </div>
+    <div class="step-txt"><small>07 · Recuperar</small><h3>Recuperação sob demanda</h3><p>A equipe localiza a evidência quando a Justiça ou o contribuinte pedir, sem depender do TI.</p><p class="risk">Risco evitado: perder prazo procurando documento.</p></div>
+   </li>
+  </ol>
+  <p class="hs-note">Telas ilustrativas, sem dados de clientes.</p>
  </div>
 </section>
 

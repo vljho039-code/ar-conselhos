@@ -181,12 +181,27 @@
     const flows = [...document.querySelectorAll('[data-flow]')];
     const chans = [...document.querySelectorAll('#arc .chan')];
     const arc = $('arc');
-    const st = [...story.querySelectorAll('.st')];
-    const layers = [...story.querySelectorAll('.layer')];
+    const track = $('track');
+    const steps = [...track.children];
+    const vis = steps.map(el => el.querySelector('.step-vis'));
     const bits = [...story.querySelectorAll('.progress i')];
     const stepN = $('stepN');
-    const N = st.length;
+    const N = steps.length;
     story.classList.add('live');
+    /* distância lateral = quanto falta para a última etapa encostar na margem direita;
+       a seção ganha essa mesma altura de rolagem vertical */
+    let dist = 0, c0 = 0, c1 = 0;
+    const measure = () => {
+      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const last = steps[N - 1];
+      dist = Math.max(0, last.offsetLeft + last.offsetWidth + padL - track.clientWidth);
+      c0 = steps[0].offsetLeft + steps[0].offsetWidth / 2;
+      c1 = last.offsetLeft + last.offsetWidth / 2;
+      story.style.setProperty('--h', Math.round(innerHeight + dist * 1.1) + 'px');
+    };
+    measure();
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
     const set = (el, k, v) => { if (el._c === undefined) el._c = {}; if (el._c[k] !== v) { el._c[k] = v; el.style.setProperty(k, v); } };
 
     let raf = 0;
@@ -215,22 +230,21 @@
         });
       }
 
-      /* scrollytelling: a posição da rolagem vira a etapa, com cruzamento suave */
+      /* rolagem lateral: a rolagem vertical vira deslize; a etapa em foco fica inteira e as vizinhas recuam um pouco */
       const r = story.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0) {
-        const total = r.height - vh;
-        const p = clamp(-r.top / total);
-        const s = clamp(p * (N - 1 + .7) - .35, 0, N - 1);
-        st.forEach((el, i) => {
-          const d = s - i, a = Math.abs(d);
-          set(el, '--o', clamp(1 - (a - .2) / .34).toFixed(3));
-          set(el, '--dir', d > 0 ? '-1' : '1');
+        const p = clamp(-r.top / Math.max(1, r.height - vh));
+        set(track, '--x', (-p * dist).toFixed(1) + 'px');
+        const focus = c0 + (c1 - c0) * p;
+        steps.forEach((el, i) => {
+          const c = el.offsetLeft + el.offsetWidth / 2;
+          const a = clamp(1 - Math.abs(c - focus) / (el.offsetWidth * .9));
+          const e = a * a * (3 - 2 * a);
+          set(el, '--k', (.94 + .06 * e).toFixed(4));
+          set(el, '--op', (.45 + .55 * e).toFixed(3));
+          set(vis[i], '--vy', ((1 - e) * 26).toFixed(1) + 'px');
         });
-        layers.forEach((el, i) => {
-          const d = s - i, a = Math.abs(d);
-          set(el, '--o', clamp(1 - (a - .14) / .5).toFixed(3));
-          set(el, '--dir', d > 0 ? '-1' : '1');
-        });
+        const s = p * (N - 1);
         bits.forEach((b, i) => set(b, '--f', clamp(s - i + 1).toFixed(3)));
         stepN.textContent = `${pad(Math.round(s) + 1)} / ${pad(N)}`;
       }
