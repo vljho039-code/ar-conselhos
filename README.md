@@ -52,8 +52,8 @@ Refeita a partir das referências escolhidas (Subtle Folio, Folioblox, NEXUS, Co
 seletor de números, Frame.io, Clay, Harness e o relatório da adidas para o scrollytelling).
 A v2 (editorial azul-acinzentada) foi reprovada.
 
-- **Painéis escuros arredondados** sobre fundo preto-azulado (#05090f). O topo é o único painel colorido, no azul da marca.
-- **Amarelo só na ação** (botões, dia de hoje, selo da prova).
+- **Paleta básica da marca (v3.1):** branco como cor principal, azul (#103b60 e #2582c5) como secundária e amarelo (#fbba00) só nos destaques (botões, dia de hoje, selo da prova). Azul de fundo só no topo, no diagnóstico e no rodapé.
+- **Seções de ponta a ponta,** sem caixas com margem; o conteúdo usa até 1280px no centro. Sem grades, brilhos ou texto metálico.
 - **Topo:** título à esquerda; à direita, a contagem como imagem principal: uma roda de números que gira até os dias que faltam, com o número de hoje em volume e brilho, relógio e o mês com hoje e 31/12 marcados. Embaixo, faixa #01 a #04 (envio, entrega, leitura, laudo).
 - **Quem já comprova:** seção própria com o total dos atestados (29.050.402 = SPC Brasil + CRA-RJ + CDL Vitória) e um cartão por cliente.
 - **Canais:** ícones oficiais da marca (`assets/img/canais`, recortados de `AR_Online_Logos_PNG/canais`) em arco, com reflexo; o arco se levanta conforme a rolagem.
@@ -63,7 +63,7 @@ A v2 (editorial azul-acinzentada) foi reprovada.
 ### Logos dos clientes
 
 Salvar em `assets/img/clientes/` com estes nomes: `spc-brasil.png`, `cra-rj.png`, `cdl-vitoria.png`, `cro-am.png`
-(de preferência PNG com fundo transparente ou SVG). A página deixa os logos brancos para ficarem iguais na grade.
+(de preferência PNG com fundo transparente ou SVG). Os logos aparecem nas cores originais, sobre cartão branco.
 Enquanto o arquivo não existe, aparece o nome escrito.
 
 ## O que mudou em relação ao artefato

@@ -184,7 +184,7 @@
     const st = [...story.querySelectorAll('.st')];
     const layers = [...story.querySelectorAll('.layer')];
     const bits = [...story.querySelectorAll('.progress i')];
-    const card = story.querySelector('.card'), stepN = $('stepN');
+    const stepN = $('stepN');
     const N = st.length;
     story.classList.add('live');
     const set = (el, k, v) => { if (el._c === undefined) el._c = {}; if (el._c[k] !== v) { el._c[k] = v; el.style.setProperty(k, v); } };
@@ -233,10 +233,6 @@
         });
         bits.forEach((b, i) => set(b, '--f', clamp(s - i + 1).toFixed(3)));
         stepN.textContent = `${pad(Math.round(s) + 1)} / ${pad(N)}`;
-        /* entra crescendo e sai recuando: a transição para a rolagem comum é contínua */
-        const inn = r.top > 0 ? clamp(r.top / vh) : 0;
-        const out = r.bottom < vh ? clamp((vh - r.bottom) / vh) : 0;
-        set(card, '--sc', (1 - .06 * inn - .07 * out).toFixed(4));
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
