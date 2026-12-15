@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://conselhos.ar-online.com.br/sitemap.xml

@@ -1,0 +1,73 @@
+# Página AR Online para conselhos profissionais
+
+Página estática (HTML, CSS e JS puros, sem build) que substitui o artefato "Conselhos com prova certificada".
+Inclui todos os ajustes de copy e layout pedidos em 15/12/2026.
+
+## Estrutura
+
+```
+index.html            página
+privacidade.html      política de privacidade (MINUTA, revisar com o jurídico)
+termos.html           termos de uso (PENDENTE, colar os oficiais)
+assets/css/style.css  estilos (marca: #103b60, #2582c5, #fbba00, Poppins)
+assets/js/config.js   tudo que muda no dia a dia: WhatsApp, horários, feriados, formulário, mensuração
+assets/js/main.js     comportamento (contagem, agenda, formulário, menu, barra fixa)
+assets/img/           logos oficiais otimizados, favicon e imagem de compartilhamento
+robots.txt, sitemap.xml, site.webmanifest, favicon.ico
+```
+
+## Rodar no computador
+
+```powershell
+python -m http.server 8768 --bind 127.0.0.1
+```
+
+Abra http://localhost:8768
+
+## Pendências antes de publicar
+
+| Item | Onde | Situação |
+| --- | --- | --- |
+| Domínio próprio (com o João) | `index.html` (canonical e og:*), `robots.txt`, `sitemap.xml` | Usei `conselhos.ar-online.com.br` como proposta. Trocar pelo domínio definido. |
+| Razão social, CNPJ e endereço | rodapé do `index.html` e `privacidade.html` | Marcados em amarelo `[...]`. |
+| Canal LGPD | rodapé e `privacidade.html` | Coloquei `lgpd@ar-online.com.br` como proposta. Confirmar o e-mail real. |
+| Política de privacidade | `privacidade.html` | Minuta. Revisar com o jurídico/DPO ou apontar o link para a política oficial. |
+| Termos de uso | `termos.html` | Colar os termos oficiais ou apontar o link do rodapé para eles. |
+| Depoimento real e autorizado | `index.html`, seção `#caso` (bloco comentado) | Placeholder removido. Ativar só com nome, cargo e conselho aprovados. |
+| Endpoint do formulário | `config.js` → `formEndpoint` | Vazio: o envio abre o e-mail do visitante já preenchido para a Lilian. |
+| Mensuração | `config.js` → `ga4` e `metaPixel` | Vazio: nada carrega. Com ID, carrega só após o aceite de cookies. |
+| Horários reais da agenda | `config.js` → `horarios`, `semAtendimento` | Hoje: dias úteis, 9h às 17h, com 2 h de antecedência. Ajustar à disponibilidade do time. |
+
+Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles.
+
+## Publicar
+
+Qualquer hospedagem estática serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages ou o servidor atual da AR).
+É só enviar a pasta inteira e apontar o domínio. Não há build.
+
+## O que mudou em relação ao artefato
+
+- Copy nova: hero, botão principal com microcopy, urgência, diferencial, promessas corrigidas
+  ("Cobre com prova...", "Execução com prova que sustenta a cobrança", "reduzir risco de nulidade",
+  selo "PROVA QUE FECHA O CICLO: envio, entrega e leitura"), diagnóstico, oferta, FAQ e LGPD.
+- Menu curto fixo: Prova, Como funciona, Caso, Diagnóstico, FAQ (vira botão no celular).
+- Agenda rolante: próximos 10 dias úteis, sem fins de semana e feriados, só horários futuros.
+  Confirmar fica desabilitado até escolher horário e preencher nome, conselho e UF.
+  "Adicionar à agenda" (Google e .ics) só aparece depois de enviar o pedido de confirmação.
+- Mensagem pré-preenchida no formato pedido.
+- Formulário curto alternativo (nome, conselho, e-mail, telefone) com aceite LGPD.
+- Caixa tracejada de depoimento removida.
+- FAQ em acordeão, bloco LGPD e rodapé legal.
+- Barra fixa inferior: o corpo da página ganha espaço com a altura dela, então não cobre conteúdo;
+  some no topo, na seção de agendamento e no rodapé.
+- Favicon, título, descrição, imagem de compartilhamento (1200x630) e dados estruturados de FAQ.
+- Rolagem suave com inércia (Lenis, via CDN) na roda do mouse, trackpad e links do menu, com desconto
+  da altura do menu fixo. Desligada automaticamente para quem ativa "reduzir movimento" no sistema.
+
+## Testes feitos (15/12/2026)
+
+- Celular 375 px, tablet e desktop 1280 px: sem rolagem lateral, menu abre e fecha, barra fixa não cobre o fim.
+- Agenda: botão bloqueado até horário + dados; mensagem e link do WhatsApp corretos; 24 e 25/12 pulados.
+- Acessibilidade: todas as imagens com alt, todos os campos com rótulo, grupos de rádio com setas do teclado,
+  link "Pular para o conteúdo", foco visível, respeita "reduzir movimento".
+- Peso: cerca de 100 KB no total (sem contar a fonte Poppins do Google).
