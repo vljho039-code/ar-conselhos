@@ -103,17 +103,19 @@
       wheel.append(s); spans.push(s);
     }
   }
+  /* cada número ocupa uma face do cilindro: gira para trás em X e se afasta, borra e apaga */
+  const STEP = 34, R = 1.62;
   function placeWheel(pos) {
     const at = Math.round(pos);
     spans.forEach(s => {
       const k = +s.dataset.v - pos; /* positivo = acima (mais dias) */
       const a = Math.abs(k);
-      if (a > 1.6) { s.style.visibility = 'hidden'; return; }
+      if (a > 2.4) { s.style.visibility = 'hidden'; return; }
       s.style.visibility = '';
-      s.style.transform = `translateY(${(-k * 0.64).toFixed(3)}em) rotateX(${(k * 21).toFixed(2)}deg) scale(${(1 - a * 0.13).toFixed(3)})`;
-      s.style.opacity = clamp(1 - a * 0.8, 0, 1).toFixed(3);
-      s.style.filter = a < 0.05 ? 'none' : `blur(${(a * 2.2).toFixed(2)}px)`;
-      s.classList.toggle('cur', +s.dataset.v === at && a < 0.5);
+      s.style.transform = `translateZ(-${R}em) rotateX(${(k * STEP).toFixed(2)}deg) translateZ(${R}em)`;
+      s.style.opacity = clamp(1 - a * .34, 0, 1).toFixed(3);
+      s.style.filter = a < .04 ? 'none' : `blur(${Math.min(a * 2.6, 6).toFixed(2)}px)`;
+      s.classList.toggle('cur', +s.dataset.v === at && a < .5);
     });
   }
   function spin(d) {
@@ -146,7 +148,7 @@
     $('m').textContent = pad(Math.floor(ms % 36e5 / 6e4));
     $('s').textContent = pad(Math.floor(ms % 6e4 / 1e3));
     if (d !== wheelDay) { const first = wheelDay === null; buildWheel(d); buildMonth(); if (first) spin(d); else placeWheel(d); }
-    if (!ms) { $('countLabel').textContent = 'prazo encerrado'; $('countSr').textContent = 'O prazo de 31/12 terminou.'; return false; }
+    if (!ms) { $('countLabel').innerHTML = '<span>prazo</span><span><em>encerrado</em></span>'; $('countSr').textContent = 'O prazo de 31/12 terminou.'; return false; }
     return true;
   }
   if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }

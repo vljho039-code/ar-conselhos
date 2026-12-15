@@ -114,16 +114,20 @@ main{padding-top:var(--nav-h)}
 .pillars small{display:block;font-size:.84rem;color:var(--t2)}
 
 /* contagem: roda de números com o dia de hoje em amarelo */
-.deadline{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,1.8vw,24px);height:min(56vh,500px)}
-.wheel{position:relative;height:100%;width:clamp(180px,20vw,290px);perspective:800px;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
-.wheel span{position:absolute;right:0;top:50%;height:1em;margin-top:-.52em;font-size:clamp(7rem,12.5vw,11.5rem);line-height:1;font-weight:800;letter-spacing:-.06em;color:rgba(255,255,255,.75);transform-origin:100% 50%;will-change:transform,opacity,filter;font-variant-numeric:tabular-nums;padding-right:.06em;white-space:nowrap}
-.wheel span.cur{color:var(--yellow);text-shadow:0 6px 24px rgba(11,44,74,.35)}
+.deadline{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(14px,2vw,32px);height:min(56vh,500px)}
+/* tambor 3D: os números ficam na face de um cilindro que gira; o de hoje vem de frente, em relevo amarelo */
+.wheel{--fs:clamp(7rem,12.5vw,11.5rem);position:relative;height:100%;width:1.22em;font-size:var(--fs);perspective:4.6em;perspective-origin:50% 50%;transform-style:preserve-3d;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.wheel::before{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;height:1.04em;margin-top:-.53em;border-radius:.12em;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.07) 30%,rgba(255,255,255,.07) 70%,rgba(255,255,255,0));border-block:1px solid rgba(251,186,0,.28)}
+.wheel span{position:absolute;right:0;top:50%;height:1em;margin-top:-.5em;font-size:1em;line-height:1;font-weight:800;letter-spacing:-.06em;padding-right:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#dbe8f3;text-shadow:0 .012em 0 #9fb9cf,0 .024em 0 #7f9db7,0 .036em 0 #5f7f9c;backface-visibility:hidden;will-change:transform,opacity,filter;transition:color .35s,text-shadow .35s}
+.wheel span.cur{color:var(--yellow);text-shadow:0 .008em 0 #f0ad00,0 .016em 0 #e3a200,0 .024em 0 #d59700,0 .032em 0 #c68b00,0 .04em 0 #b67f00,0 .048em 0 #a47200,0 .09em .12em rgba(4,22,40,.45)}
 .dl-side{position:relative}
-.dl-side .to{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.dl-side .to::before{content:"";flex:none;width:28px;height:3px;border-radius:2px;background:var(--yellow)}
-.dl-side .clock{margin-top:14px;font-size:1.05rem;color:var(--t2)}
-.dl-side .clock b{color:#fff;font-weight:600}
-.dl-side .legal{margin-top:28px;font-size:.78rem;color:var(--t3);max-width:30ch}
+.dl-side .to{display:flex;flex-direction:column;font-size:clamp(2.2rem,3.7vw,3.8rem);font-weight:800;line-height:.92;letter-spacing:-.05em;color:#fff;text-shadow:0 .03em 0 rgba(4,22,40,.28)}
+.dl-side .to span{white-space:nowrap}
+.dl-side .to span+span{margin-top:.06em}
+.dl-side .to em{font-style:normal;color:var(--yellow)}
+.dl-side .clock{display:flex;align-items:baseline;gap:.5em;margin-top:22px;font-size:clamp(1.05rem,1.5vw,1.35rem);color:var(--t2);font-variant-numeric:tabular-nums}
+.dl-side .clock b{color:#fff;font-weight:700;font-size:1.35em;letter-spacing:-.02em}
+.dl-side .legal{margin-top:26px;font-size:.78rem;color:var(--t3);max-width:32ch}
 
 /* ---------- quem já comprova ---------- */
 .proof{text-align:center}
@@ -441,9 +445,9 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .chan b{font-size:.7rem}
   .chan:nth-child(1),.chan:nth-child(5){--lift:16px}
   .deadline{height:320px;grid-template-columns:auto minmax(0,1fr)}
-  .wheel{width:150px}
-  .wheel span{font-size:6.4rem}
-  .dl-side .to{font-size:1.15rem}
+  .wheel{--fs:6.2rem}
+  .dl-side .to{font-size:2.3rem}
+  .dl-side .clock{font-size:.95rem;margin-top:14px}
   .dock{left:12px;right:12px;width:auto;transform:none;padding:8px 8px 8px 14px}
   .dock.off{transform:translateY(24px)}
   .dock p{flex:1}
