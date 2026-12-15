@@ -36,6 +36,7 @@ Abra http://localhost:8768
 | Depoimento real e autorizado | `index.html`, seção `#caso` (bloco comentado) | Placeholder removido. Ativar só com nome, cargo e conselho aprovados. |
 | Endpoint do formulário | `config.js` → `formEndpoint` | Vazio: o envio abre o e-mail do visitante já preenchido para a Lilian. |
 | Mensuração | `config.js` → `ga4` e `metaPixel` | Vazio: nada carrega. Com ID, carrega só após o aceite de cookies. |
+| Logos dos clientes | `assets/img/clientes/` | Faltam os arquivos (ver Direção de arte). Sem eles aparece o nome escrito. |
 | Horários reais da agenda | `config.js` → `horarios`, `semAtendimento` | Hoje: dias úteis, 9h às 17h, com 2 h de antecedência. Ajustar à disponibilidade do time. |
 
 Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles.
@@ -45,20 +46,25 @@ Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles
 Qualquer hospedagem estática serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages ou o servidor atual da AR).
 É só enviar a pasta inteira e apontar o domínio. Não há build.
 
-## Direção de arte (v2, 15/12/2026)
+## Direção de arte (v3, 15/12/2026)
 
-Reestruturada para fugir do visual genérico (cards, pílulas, ícones em círculo, tudo com o mesmo peso),
-seguindo `AI_Slop_Web_Design.md` e `Manual_Teorico_Design_Percepcao_Cognicao_UX.md`.
+Refeita a partir das referências escolhidas (Subtle Folio, Folioblox, NEXUS, Coinsher, WhisperIQ,
+seletor de números, Frame.io, Clay, Harness e o relatório da adidas para o scrollytelling).
+A v2 (editorial azul-acinzentada) foi reprovada.
 
-- **Base escura no azul-marinho da marca** (#061626 a #0b2a47), com seções claras onde há leitura longa ou ação (caso, FAQ, formulário).
-- **O amarelo é a única luz:** botão de ação, número do prazo, foco atrás do laudo e a faixa do selo. Nada mais é amarelo.
-- **Tipografia editorial:** títulos grandes em Poppins 800 com espaçamento apertado; números como elementos gráficos (prazo, −71,94%).
-- **Agrupar por linha e espaço, não por caixa.** Só há caixa onde existe um objeto real: o laudo e o formulário.
-- **Comparação print × laudo é uma tabela de verdade** (pergunta da defesa × resposta).
-- **A frase do diferencial acende palavra por palavra** conforme a leitura (desligado para quem pede menos movimento; leitores de tela recebem a frase inteira).
-- **Índices 01 a 05** só nas seções do menu, para orientar.
-- **Imagens:** nenhuma por enquanto. Regra: só entra imagem que explique algo, e só com aprovação.
-  Os prints do portal em `05 - AR NEWS 2026 (SITE)/referencias/portal` têm dados reais de clientes e não podem ser usados como estão.
+- **Painéis escuros arredondados** sobre fundo preto-azulado (#05090f). O topo é o único painel colorido, no azul da marca.
+- **Amarelo só na ação** (botões, dia de hoje, selo da prova).
+- **Topo:** título à esquerda; à direita, a contagem como imagem principal: uma roda de números que gira até os dias que faltam, com o número de hoje em volume e brilho, relógio e o mês com hoje e 31/12 marcados. Embaixo, faixa #01 a #04 (envio, entrega, leitura, laudo).
+- **Quem já comprova:** seção própria com o total dos atestados (29.050.402 = SPC Brasil + CRA-RJ + CDL Vitória) e um cartão por cliente.
+- **Canais:** ícones oficiais da marca (`assets/img/canais`, recortados de `AR_Online_Logos_PNG/canais`) em arco, com reflexo; o arco se levanta conforme a rolagem.
+- **Como funciona = scrollytelling:** o painel fica preso na tela e cada etapa troca o texto e o visual em cruzamento contínuo, ligado à posição da rolagem (com Lenis). Ele entra crescendo e sai recuando, e os painéis seguintes sobem e encostam no lugar, sem corte seco. Os visuais são exemplos ilustrativos, sem dado de cliente.
+- **Menos movimento:** com `prefers-reduced-motion`, a rolagem suave, a roda e o scrollytelling são desligados e as etapas viram lista.
+
+### Logos dos clientes
+
+Salvar em `assets/img/clientes/` com estes nomes: `spc-brasil.png`, `cra-rj.png`, `cdl-vitoria.png`, `cro-am.png`
+(de preferência PNG com fundo transparente ou SVG). A página deixa os logos brancos para ficarem iguais na grade.
+Enquanto o arquivo não existe, aparece o nome escrito.
 
 ## O que mudou em relação ao artefato
 

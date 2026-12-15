@@ -4,7 +4,9 @@
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const wa = t => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
+  const MOL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   /* ---------- mensuração (só com ID configurado e após consentimento) ---------- */
   const track = (name, params = {}) => {
@@ -42,15 +44,15 @@
     if (el) track(el.dataset.track);
   });
 
-  /* ---------- rolagem suave com inércia (roda do mouse, trackpad e links internos) ----------
-     Desligada para quem pede menos movimento no sistema. Sem a biblioteca, vale o smooth nativo do CSS. */
+  /* ---------- rolagem suave com inércia ----------
+     Desligada para quem pede menos movimento no sistema. */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
-  const navOffset = () => -(document.getElementById('nav').offsetHeight + 12);
+  const navOffset = () => -($('nav').offsetHeight - 2);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || !lenis) return;
@@ -58,23 +60,20 @@
     const el = id.length > 1 && document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    lenis.scrollTo(el, { offset: id === '#topo' ? 0 : navOffset(), duration: 1.3 });
+    lenis.scrollTo(id === '#topo' ? 0 : el, { offset: navOffset(), duration: 1.4 });
     history.replaceState(null, '', id);
   });
 
   /* ---------- menu ---------- */
   const nav = $('nav'), menuBtn = $('menuBtn');
+  const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menu'); };
   menuBtn.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open);
     menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   });
-  $('menu').addEventListener('click', e => {
-    if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); }
-  });
+  $('menu').addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
   const setNavH = () => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
   setNavH(); addEventListener('resize', setNavH);
 
@@ -83,86 +82,167 @@
   if ('IntersectionObserver' in window) {
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
-      links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
-      links.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+      links.forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }), { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) so.observe(s); });
   }
 
-  /* ---------- contagem até o prazo ---------- */
+  /* ---------- contagem até o prazo: roda de números + mês ---------- */
   const end = new Date(C.prazo || '2026-12-31T23:59:59-03:00').getTime();
+  const brt = t => { const b = new Date(t - 3 * 36e5); return { y: b.getUTCFullYear(), m: b.getUTCMonth(), d: b.getUTCDate() }; };
+  const wheel = $('wheel');
+  let wheelDay = null, spans = [];
+
+  function buildWheel(d) {
+    wheelDay = d;
+    wheel.innerHTML = '';
+    spans = [];
+    for (let v = d + 16; v >= Math.max(0, d - 5); v--) {
+      const s = document.createElement('span');
+      s.className = 'num'; s.textContent = v; s.dataset.v = v;
+      wheel.append(s); spans.push(s);
+    }
+  }
+  function placeWheel(pos) {
+    const at = Math.round(pos);
+    spans.forEach(s => {
+      const k = +s.dataset.v - pos; /* positivo = acima (mais dias) */
+      const a = Math.abs(k);
+      if (a > 4.6) { s.style.visibility = 'hidden'; return; }
+      s.style.visibility = '';
+      s.style.transform = `translateY(${(-k * 0.64).toFixed(3)}em) rotateX(${(k * 21).toFixed(2)}deg) scale(${(1 - a * 0.13).toFixed(3)})`;
+      s.style.opacity = clamp(1 - a * 0.3, 0, 1).toFixed(3);
+      s.style.filter = a < 0.05 ? 'none' : `blur(${(a * 2.2).toFixed(2)}px)`;
+      s.classList.toggle('cur', +s.dataset.v === at && a < 0.5);
+    });
+  }
+  function spin(d) {
+    if (reduce) { placeWheel(d); return; }
+    const from = d + 12, t0 = performance.now(), dur = 1700;
+    const step = t => {
+      const p = clamp((t - t0) / dur);
+      placeWheel(from + (d - from) * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function buildMonth() {
+    const box = $('month'); if (!box) return;
+    const e = brt(end), n = brt(Date.now());
+    if (e.y !== n.y || e.m !== n.m) { box.hidden = true; return; }
+    const first = new Date(Date.UTC(e.y, e.m, 1)).getUTCDay();
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push('<li class="blank"></li>');
+    for (let d = 1; d <= e.d; d++) cells.push(`<li class="${d < n.d ? 'past' : d === n.d ? 'today' : d === e.d ? 'end' : ''}">${d}</li>`);
+    box.innerHTML = `<p><span>${MOL[e.m][0].toUpperCase() + MOL[e.m].slice(1)}</span><span>hoje · ${pad(n.d)}/${pad(n.m + 1)}</span></p><ol>${cells.join('')}</ol>`;
+  }
+
   function tick() {
     const ms = Math.max(0, end - Date.now());
     const d = Math.floor(ms / 864e5);
-    $('d').textContent = d; $('dTxt').textContent = d;
+    $('dTxt').textContent = d;
     $('h').textContent = pad(Math.floor(ms % 864e5 / 36e5));
     $('m').textContent = pad(Math.floor(ms % 36e5 / 6e4));
     $('s').textContent = pad(Math.floor(ms % 6e4 / 1e3));
-    /* régua do ano: quanto de 2026 já passou até o prazo */
-    const y0 = new Date('2026-01-01T00:00:00-03:00').getTime();
-    $('yearBar').style.transform = `scaleX(${Math.min(1, (Date.now() - y0) / (end - y0)).toFixed(4)})`;
-    if (!ms) { $('countLabel').textContent = 'Prazo encerrado'; $('countSr').textContent = 'O prazo de 31/12 terminou.'; return false; }
+    if (d !== wheelDay) { const first = wheelDay === null; buildWheel(d); buildMonth(); if (first) spin(d); else placeWheel(d); }
+    if (!ms) { $('countLabel').textContent = 'prazo encerrado'; $('countSr').textContent = 'O prazo de 31/12 terminou.'; return false; }
     return true;
   }
   if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 
-  /* ---------- animações que só revelam estado (o texto já está na página) ---------- */
-  const doc = $('doc'), bars = $('bars'), steps = $('steps'), tl = $('tl'), mf = $('manifesto');
-  if (reduce) document.body.classList.add('reduce');
+  /* ---------- logos dos clientes: sem arquivo, fica o nome escrito ---------- */
+  document.querySelectorAll('.tile .mark img').forEach(img => {
+    const drop = () => img.remove();
+    if (img.complete && !img.naturalWidth) drop(); else img.addEventListener('error', drop);
+  });
+  /* luz que segue o ponteiro nos cartões */
+  const tiles = $('tiles');
+  tiles.addEventListener('pointermove', e => {
+    const t = e.target.closest('.tile'); if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
 
-  /* frase do diferencial: cada palavra acende conforme a leitura avança na rolagem */
-  const words = [];
-  if (!reduce) {
-    const wrapWords = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { frag.append(t); return; }
-            const s = document.createElement('span');
-            s.className = 'w' + (node.classList && node.classList.contains('key') ? ' key' : '');
-            s.textContent = t; frag.append(s); words.push(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) wrapWords(n);
-      });
-    };
-    mf.setAttribute('aria-label', mf.textContent.replace(/\s+/g, ' ').trim());
-    wrapWords(mf);
-    [...mf.children].forEach(c => c.setAttribute('aria-hidden', 'true'));
+  /* ---------- barras do caso: crescem quando aparecem ---------- */
+  const bars = $('bars');
+  if (!reduce && 'IntersectionObserver' in window) {
+    bars.classList.add('pre');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { bars.classList.remove('pre'); io.disconnect(); }
+    }), { threshold: .4 });
+    io.observe(bars);
   }
 
-  if (!reduce && 'IntersectionObserver' in window) {
-    doc.classList.add('pre'); bars.classList.add('pre');
-    steps.style.setProperty('--p', 0);
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      if (e.target === doc) {
-        const rows = doc.querySelectorAll('li');
-        rows.forEach((li, i) => { li.style.transitionDelay = (i * .2) + 's'; });
-        doc.querySelector('.seal').style.setProperty('--d', (rows.length * .2) + 's');
-        doc.classList.remove('pre');
-      } else if (e.target === steps) steps.style.setProperty('--p', 1);
-      else e.target.classList.remove('pre');
-    }), { threshold: .35 });
-    [doc, bars, steps].forEach(el => io.observe(el));
+  /* ---------- tudo que é ligado à rolagem roda num único quadro ---------- */
+  const story = $('como-funciona');
+  if (!reduce) {
+    const flows = [...document.querySelectorAll('[data-flow]')];
+    const chans = [...document.querySelectorAll('#arc .chan')];
+    const arc = $('arc');
+    const st = [...story.querySelectorAll('.st')];
+    const layers = [...story.querySelectorAll('.layer')];
+    const bits = [...story.querySelectorAll('.progress i')];
+    const card = story.querySelector('.card'), stepN = $('stepN');
+    const N = st.length;
+    story.classList.add('live');
+    const set = (el, k, v) => { if (el._c === undefined) el._c = {}; if (el._c[k] !== v) { el._c[k] = v; el.style.setProperty(k, v); } };
+
     let raf = 0;
     const frame = () => {
       raf = 0;
-      const r = tl.getBoundingClientRect();
-      tl.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)).toFixed(3));
-      if (words.length) {
-        const m = mf.getBoundingClientRect();
-        /* começa quando a frase entra no terço de baixo e termina quando chega ao meio da tela */
-        const p = Math.min(1, Math.max(0, (innerHeight * .85 - m.top) / (innerHeight * .45 + m.height * .5)));
-        const lit = Math.round(p * words.length);
-        words.forEach((w, i) => w.classList.toggle('on', i < lit));
+      const vh = innerHeight;
+
+      /* painéis sobem e encostam no lugar enquanto entram na tela, sem corte */
+      flows.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.top > vh * 1.1 || r.bottom < -vh * .2) { set(el, '--in', r.top > vh ? '0' : '1'); return; }
+        const p = clamp((vh - r.top) / (vh * .5));
+        set(el, '--in', (1 - Math.pow(1 - p, 2)).toFixed(3));
+      });
+
+      /* canais: o arco se levanta conforme a seção chega */
+      const ar = arc.getBoundingClientRect();
+      if (ar.top < vh * 1.2 && ar.bottom > -100) {
+        const t = clamp((vh - ar.top) / (vh * .7));
+        chans.forEach((c, i) => {
+          const l = clamp(t * 1.5 - Math.abs(i - 2) * .16);
+          const e = 1 - Math.pow(1 - l, 3);
+          set(c, '--tilt', ((1 - e) * 46).toFixed(2) + 'deg');
+          set(c, '--rise', ((1 - e) * 60).toFixed(1) + 'px');
+          set(c, '--op', (.15 + e * .85).toFixed(3));
+        });
+      }
+
+      /* scrollytelling: a posição da rolagem vira a etapa, com cruzamento suave */
+      const r = story.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) {
+        const total = r.height - vh;
+        const p = clamp(-r.top / total);
+        const s = clamp(p * (N - 1 + .7) - .35, 0, N - 1);
+        st.forEach((el, i) => {
+          const d = s - i, a = Math.abs(d);
+          set(el, '--o', clamp(1 - (a - .2) / .34).toFixed(3));
+          set(el, '--dir', d > 0 ? '-1' : '1');
+        });
+        layers.forEach((el, i) => {
+          const d = s - i, a = Math.abs(d);
+          set(el, '--o', clamp(1 - (a - .14) / .5).toFixed(3));
+          set(el, '--dir', d > 0 ? '-1' : '1');
+        });
+        bits.forEach((b, i) => set(b, '--f', clamp(s - i + 1).toFixed(3)));
+        stepN.textContent = `${pad(Math.round(s) + 1)} / ${pad(N)}`;
+        /* entra crescendo e sai recuando: a transição para a rolagem comum é contínua */
+        const inn = r.top > 0 ? clamp(r.top / vh) : 0;
+        const out = r.bottom < vh ? clamp((vh - r.bottom) / vh) : 0;
+        set(card, '--sc', (1 - .06 * inn - .07 * out).toFixed(4));
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    frame();
   }
 
   /* ---------- agenda rolante ---------- */
@@ -175,7 +255,6 @@
   const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const WDL = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
   const MO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  const MOL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const minStart = Date.now() + (C.antecedenciaHoras ?? 2) * 36e5;
   const off = new Set(C.semAtendimento || []);
   const hours = C.horarios || ['10:00', '14:00', '16:00'];
@@ -196,7 +275,7 @@
     `<button type="button" class="chip" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-i="${i}" aria-label="${d.long}">${d.short}<b>${d.day}</b>${d.mon}</button>`).join('');
 
   function renderTimes() {
-    if (!selDay) { timesEl.innerHTML = '<p class="sub" style="grid-column:1/-1">Escolha um dia primeiro.</p>'; return; }
+    if (!selDay) { timesEl.innerHTML = '<p class="bsub">Escolha um dia primeiro.</p>'; return; }
     timesEl.innerHTML = selDay.free.map((h, i) =>
       `<button type="button" class="slot" role="radio" aria-checked="${h === selTime}" tabindex="${(selTime ? h === selTime : !i) ? 0 : -1}" data-h="${h}" aria-label="${h.replace(':00', 'h')}">${h.replace(':00', 'h')}</button>`).join('');
   }
@@ -292,10 +371,10 @@
   });
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    st.className = 'status'; st.textContent = '';
+    st.className = 'fstatus'; st.textContent = '';
     const bad = [...form.querySelectorAll('[required]')].find(el => el.type === 'checkbox' ? !el.checked : !el.checkValidity() || !el.value.trim());
     if (bad) {
-      st.className = 'status err';
+      st.className = 'fstatus err';
       st.textContent = bad.type === 'checkbox' ? 'Marque a autorização para enviarmos o retorno.' : 'Confira o campo ' + form.querySelector(`label[for=${bad.id}]`).textContent + '.';
       bad.focus(); return;
     }
@@ -306,7 +385,7 @@
     if (!C.formEndpoint) {
       const body = `Nome: ${data.nome}\nConselho: ${data.conselho}\nE-mail: ${data.email}\nTelefone: ${data.telefone}\n\nQuero agendar o diagnóstico gratuito de 30 minutos.`;
       location.href = `mailto:${C.formEmailDestino}?subject=${encodeURIComponent('Diagnóstico gratuito · ' + data.conselho)}&body=${encodeURIComponent(body)}`;
-      st.className = 'status ok'; st.textContent = 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.';
+      st.className = 'fstatus ok'; st.textContent = 'Abrimos o seu e-mail com a mensagem pronta. É só enviar.';
       return;
     }
     const btn = form.querySelector('[type=submit]'); btn.disabled = true;
@@ -314,10 +393,10 @@
       const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error(r.status);
       form.reset();
-      st.className = 'status ok'; st.textContent = 'Recebemos seu contato. Retornamos em até 1 dia útil.';
+      st.className = 'fstatus ok'; st.textContent = 'Recebemos seu contato. Retornamos em até 1 dia útil.';
       track('lead_form');
     } catch {
-      st.className = 'status err'; st.textContent = 'Não foi possível enviar agora. Tente pelo WhatsApp ou escreva para ' + C.formEmailDestino + '.';
+      st.className = 'fstatus err'; st.textContent = 'Não foi possível enviar agora. Tente pelo WhatsApp ou escreva para ' + C.formEmailDestino + '.';
     } finally { btn.disabled = false; }
   });
 
@@ -329,13 +408,13 @@
   if ('IntersectionObserver' in window) {
     const seen = new Map();
     const upd = () => {
-      const hide = seen.get('heroBtns') !== false || seen.get('diagnostico') || seen.get('footer');
+      const hide = seen.get('heroBtns') !== false || seen.get('como-funciona') || seen.get('diagnostico') || seen.get('footer');
       dock.classList.toggle('off', !!hide);
       dock.setAttribute('aria-hidden', !!hide);
       dockFocus.forEach(a => { a.tabIndex = hide ? -1 : 0; });
     };
     const dio = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id || 'footer', e.isIntersecting)); upd(); }, { threshold: 0 });
-    [$('heroBtns'), $('diagnostico'), document.querySelector('footer')].forEach(el => dio.observe(el));
+    [$('heroBtns'), $('como-funciona'), $('diagnostico'), document.querySelector('footer')].forEach(el => dio.observe(el));
   } else { dock.classList.remove('off'); dock.setAttribute('aria-hidden', 'false'); }
 
   $('ano').textContent = new Date().getFullYear();
