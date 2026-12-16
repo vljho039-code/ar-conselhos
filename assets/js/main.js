@@ -423,6 +423,8 @@
     book.querySelector('.bsub').after(a);
     book.querySelector('.ttl').textContent = 'Escolha um horário na agenda do nosso time';
     book.querySelector('.bsub').textContent = 'A agenda mostra só os horários livres do time. Horário de Brasília.';
+    const pn = book.querySelector('.privacy-note');
+    if (pn) { pn.innerHTML = 'Os dados que você informar na agenda são usados apenas para confirmar o diagnóstico, conforme a <a href="privacidade.html">política de privacidade</a>.'; a.after(pn); }
   }
 
   /* ---------- formulário curto ---------- */

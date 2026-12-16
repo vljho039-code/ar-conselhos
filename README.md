@@ -41,6 +41,19 @@ Abra http://localhost:8768
 
 Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles.
 
+## Rodada de bloqueadores (16/12/2026, pedido da Paty)
+
+Feito nesta rodada (parte do Jhonathan que não depende de terceiros):
+- Agenda: datas com ano (chip `dez/26`, mensagem `18/12/2026 (sexta-feira)`), nenhum dia pré-selecionado, todos os dias visíveis em grade (sem rolagem lateral), recesso por período em `config.js` → `recesso`.
+- `config.js` → `agendaUrl`: com o link da agenda do Comercial, a página troca a escolha de dia/horário por um botão para essa agenda.
+- Contagem: a roda já nasce no número certo (sem passar por números errados), só esmaece ao entrar.
+- Barra fixa: só aparece depois dos botões do topo e some em Como funciona, no agendamento e no rodapé (calculado pela rolagem).
+- Privacidade também no fluxo do WhatsApp (aviso abaixo do botão).
+- Topo de `privacidade.html` e `termos.html` refeito com o menu atual (estava quebrado).
+
+Ainda pendente: link da agenda do Comercial e datas reais do recesso, textos legais oficiais (Paty/Jacqueline),
+teste do formulário de ponta a ponta (precisa de `formEndpoint`), domínio, mensuração e teste em celular real (João).
+
 ## Publicar
 
 Qualquer hospedagem estática serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages ou o servidor atual da AR).
