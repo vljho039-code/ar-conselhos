@@ -11,7 +11,18 @@ window.AR_CONFIG = {
   horarios: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
   /* Antecedência mínima, em horas, para um horário aparecer como disponível */
   antecedenciaHoras: 2,
-  /* Datas sem atendimento (AAAA-MM-DD): feriados, recesso etc. */
+  /* Link da agenda do time Comercial (Calendly, Google Agenda etc.).
+     Preenchido: a página troca a escolha de dia e horário por um botão que abre essa agenda,
+     com a disponibilidade real do time. Vazio: usa a agenda da página, com as regras abaixo. */
+  agendaUrl: '',
+
+  /* Recesso: períodos inteiros sem atendimento (de/até, AAAA-MM-DD, inclusive).
+     PENDENTE: confirmar as datas do recesso de fim de ano com o Comercial. */
+  recesso: [
+    { de: '2026-12-24', ate: '2027-01-01' }
+  ],
+
+  /* Datas avulsas sem atendimento (AAAA-MM-DD): feriados etc. */
   semAtendimento: [
     '2026-12-24', '2026-12-25', '2026-12-31',
     '2027-01-01', '2027-02-15', '2027-02-16', '2027-02-17',

@@ -119,16 +119,9 @@
       s.classList.toggle('cur', +s.dataset.v === at && a < .5);
     });
   }
-  function spin(d) {
-    if (reduce) { placeWheel(d); return; }
-    const from = d + 12, t0 = performance.now(), dur = 1700;
-    const step = t => {
-      const p = clamp((t - t0) / dur);
-      placeWheel(from + (d - from) * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
+  /* a roda já nasce parada no número certo (sem passar por números errados);
+     a entrada é só um esmaecer suave, feito no CSS */
+  function spin(d) { placeWheel(d); }
 
   function buildMonth() {
     const box = $('month'); if (!box) return;
@@ -207,7 +200,18 @@
     const bits = [...story.querySelectorAll('.progress i')];
     const stepN = $('stepN');
     const N = steps.length;
-    story.classList.add('live');
+    /* no celular a página fica calma: etapas em lista, painéis e canais parados */
+    const calm = matchMedia('(max-width:640px)');
+    const setMode = () => {
+      story.classList.toggle('live', !calm.matches);
+      if (calm.matches) {
+        steps.forEach(el => { el.style.cssText = ''; el._t = el._f = undefined; el._c = {}; });
+        flows.forEach(el => el.style.removeProperty('--in'));
+        chans.forEach(c => ['--tilt', '--rise', '--op'].forEach(k => c.style.removeProperty(k)));
+        flows.concat(chans).forEach(el => { el._c = {}; });
+      }
+      onScroll();
+    };
     /* cada etapa ganha ~70% de uma tela de rolagem */
     const measure = () => story.style.setProperty('--h', Math.round(innerHeight * (1 + (N - 1) * .72)) + 'px');
     measure();
@@ -220,6 +224,7 @@
     let raf = 0;
     const frame = () => {
       raf = 0;
+      if (calm.matches) return;
       const vh = innerHeight;
 
       /* painéis sobem e encostam no lugar enquanto entram na tela, sem corte */
@@ -281,6 +286,8 @@
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
+    calm.addEventListener('change', setMode);
+    setMode();
     frame();
   }
 
@@ -296,22 +303,24 @@
   const MO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const minStart = Date.now() + (C.antecedenciaHoras ?? 2) * 36e5;
   const off = new Set(C.semAtendimento || []);
+  const inRecess = ymd => (C.recesso || []).some(r => ymd >= r.de && ymd <= r.ate);
   const hours = C.horarios || ['10:00', '14:00', '16:00'];
 
   const days = [];
-  for (let i = 0, cur = new Date(at(ymdOf(new Date()), '12:00')); days.length < (C.diasUteis || 10) && i < 60; i++, cur = new Date(cur.getTime() + 864e5)) {
+  for (let i = 0, cur = new Date(at(ymdOf(new Date()), '12:00')); days.length < (C.diasUteis || 10) && i < 90; i++, cur = new Date(cur.getTime() + 864e5)) {
     const ymd = ymdOf(cur), wd = new Date(`${ymd}T12:00:00Z`).getUTCDay();
-    if (wd === 0 || wd === 6 || off.has(ymd)) continue;
+    if (wd === 0 || wd === 6 || off.has(ymd) || inRecess(ymd)) continue;
     const free = hours.filter(h => at(ymd, h).getTime() >= minStart);
     if (!free.length) continue;
     const [y, m, dd] = ymd.split('-').map(Number);
-    days.push({ ymd, free, wd, short: `${WD[wd]}`, day: dd, mon: MO[m - 1], long: `${WDL[wd]}, ${dd} de ${MOL[m - 1]}`, br: `${pad(dd)}/${pad(m)}` });
+    days.push({ ymd, free, wd, y, short: `${WD[wd]}`, day: dd, mon: MO[m - 1], long: `${WDL[wd]}, ${dd} de ${MOL[m - 1]} de ${y}`, br: `${pad(dd)}/${pad(m)}/${y}` });
   }
 
   let selDay = null, selTime = null;
   const datesEl = $('dates'), timesEl = $('times');
+  /* todos os dias visíveis de uma vez (grade), com o ano; nenhum vem pré-selecionado */
   datesEl.innerHTML = days.map((d, i) =>
-    `<button type="button" class="chip" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-i="${i}" aria-label="${d.long}">${d.short}<b>${d.day}</b>${d.mon}</button>`).join('');
+    `<button type="button" class="chip" role="radio" aria-checked="false" tabindex="${i ? -1 : 0}" data-i="${i}" aria-label="${d.long}">${d.short}<b>${d.day}</b>${d.mon}/${String(d.y).slice(2)}</button>`).join('');
 
   function renderTimes() {
     if (!selDay) { timesEl.innerHTML = '<p class="bsub">Escolha um dia primeiro.</p>'; return; }
@@ -351,7 +360,7 @@
   const nome = $('bNome'), cons = $('bConselho'), uf = $('bUf');
   const val = el => el.value.trim();
   function message() {
-    return `Olá, sou ${val(nome)}, do ${val(cons)}, ${uf.value}. Quero agendar o diagnóstico gratuito de 30 minutos no dia ${selDay.br}, às ${selTime.replace(':00', 'h')}. Pode confirmar?`;
+    return `Olá, sou ${val(nome)}, do ${val(cons)}, ${uf.value}. Quero agendar o diagnóstico gratuito de 30 minutos no dia ${selDay.br} (${WDL[selDay.wd]}), às ${selTime.replace(':00', 'h')}, horário de Brasília. Pode confirmar?`;
   }
   function render() {
     const missing = [];
@@ -398,8 +407,23 @@
   $('other').href = wa(OTHER);
   $('dockWa').href = wa(GENERIC);
 
-  if (days.length) pickDay(datesEl.querySelector('.chip')); else renderTimes();
+  /* sem pré-seleção: a pessoa escolhe o dia */
+  if (!days.length) datesEl.innerHTML = '<p class="bsub">Sem horários nos próximos dias. Use “Pedir outro horário” abaixo.</p>';
+  renderTimes();
   render();
+
+  /* agenda real do Comercial: com o link configurado, troca a escolha de dia e horário pelo botão da agenda */
+  if (C.agendaUrl) {
+    const book = $('book');
+    book.querySelectorAll('fieldset, #msg, #wa, #hint, #after').forEach(el => { el.hidden = true; });
+    const a = document.createElement('a');
+    a.className = 'btn'; a.href = C.agendaUrl; a.target = '_blank'; a.rel = 'noopener';
+    a.dataset.track = 'agenda_comercial';
+    a.textContent = 'Ver horários disponíveis e agendar';
+    book.querySelector('.bsub').after(a);
+    book.querySelector('.ttl').textContent = 'Escolha um horário na agenda do nosso time';
+    book.querySelector('.bsub').textContent = 'A agenda mostra só os horários livres do time. Horário de Brasília.';
+  }
 
   /* ---------- formulário curto ---------- */
   const form = $('leadForm'), tg = $('formToggle'), st = $('fStatus');
@@ -444,17 +468,26 @@
   const dockFocus = dock.querySelectorAll('a');
   const setDockPad = () => document.documentElement.style.setProperty('--dock-h', (dock.offsetHeight + 24) + 'px');
   setDockPad(); addEventListener('resize', setDockPad);
-  if ('IntersectionObserver' in window) {
-    const seen = new Map();
-    const upd = () => {
-      const hide = seen.get('heroBtns') !== false || seen.get('como-funciona') || seen.get('diagnostico') || seen.get('footer');
-      dock.classList.toggle('off', !!hide);
-      dock.setAttribute('aria-hidden', !!hide);
-      dockFocus.forEach(a => { a.tabIndex = hide ? -1 : 0; });
-    };
-    const dio = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target.id || 'footer', e.isIntersecting)); upd(); }, { threshold: 0 });
-    [$('heroBtns'), $('como-funciona'), $('diagnostico'), document.querySelector('footer')].forEach(el => dio.observe(el));
-  } else { dock.classList.remove('off'); dock.setAttribute('aria-hidden', 'false'); }
+  /* A barra só aparece depois que a pessoa passou dos botões do topo (não cobre o texto do topo)
+     e some em Como funciona, no agendamento e no rodapé (não cobre campos nem botões).
+     Calculado pela posição na rolagem, para não depender do atraso do IntersectionObserver. */
+  const heroBtns = $('heroBtns'), hideIn = [$('como-funciona'), $('diagnostico'), document.querySelector('footer')];
+  let dockRaf = 0;
+  const updDock = () => {
+    dockRaf = 0;
+    const vh = innerHeight, dh = dock.offsetHeight + 24;
+    const passedHero = heroBtns.getBoundingClientRect().bottom < 0;
+    const over = hideIn.some(el => { const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > vh - dh; });
+    const hide = !passedHero || over;
+    if (dock.classList.contains('off') === hide) return;
+    dock.classList.toggle('off', hide);
+    dock.setAttribute('aria-hidden', hide);
+    dockFocus.forEach(a => { a.tabIndex = hide ? -1 : 0; });
+  };
+  const queueDock = () => { if (!dockRaf) dockRaf = requestAnimationFrame(updDock); };
+  addEventListener('scroll', queueDock, { passive: true });
+  addEventListener('resize', queueDock);
+  updDock();
 
   $('ano').textContent = new Date().getFullYear();
 })();

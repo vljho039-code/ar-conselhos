@@ -592,6 +592,16 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .story.live .hs-head .h2{font-size:1.75rem;margin-top:10px}
   .story.live .progress{margin-top:16px}
 
+  /* etapas no celular: lista simples, sem prender a tela nem deslizar */
+  .story:not(.live) .progress{display:none}
+  .story:not(.live) .rail{display:grid;gap:12px;overflow:visible;scroll-snap-type:none;margin-top:22px;padding:0 var(--gut)}
+  .story:not(.live) .step{width:auto;gap:14px;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(16,59,96,.05)}
+  .story:not(.live) .step-vis{height:168px;border-radius:16px}
+  .story:not(.live) .step-vis>*{zoom:.72}
+  .story:not(.live) .step-txt{padding:0 4px 2px}
+  .story:not(.live) .step-txt .risk{display:block;margin-top:10px}
+  .story:not(.live) .hs-note{padding-top:14px}
+
   /* 03 · caso */
   .case-wrap{gap:12px;margin-top:24px}
   .case-num{padding:22px;border-radius:24px;gap:18px}
@@ -643,3 +653,17 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   [data-flow]>*{transform:none}
 }
 @media print{.nav,.dock,.cookie{display:none!important}body{padding:0}}
+
+/* ---------- rodada de bloqueadores (16/12/2026) ---------- */
+[hidden]{display:none!important}
+/* agenda: todos os dias visíveis numa grade, sem rolagem lateral escondendo datas */
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));overflow:visible;scroll-snap-type:none;padding:2px}
+.chip{min-width:0;scroll-snap-align:none}
+/* aviso de privacidade no fluxo do WhatsApp */
+.privacy-note{font-size:.78rem;line-height:1.45;color:var(--t3);text-align:center;margin-top:6px}
+.privacy-note a{color:var(--blue-d)}
+/* contagem: entra esmaecendo, já no número certo */
+@media (prefers-reduced-motion:no-preference){.wheel{animation:wheelIn .9s ease-out both}}
+@keyframes wheelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* o fim da página ganha espaço para a barra fixa não cobrir o último conteúdo */
+main{padding-bottom:var(--dock-h)}
