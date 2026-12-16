@@ -46,7 +46,6 @@ Quando todos os itens em amarelo forem preenchidos, remova a classe `todo` deles
 Feito nesta rodada (parte do Jhonathan que não depende de terceiros):
 - Agenda: datas com ano (chip `dez/26`, mensagem `18/12/2026 (sexta-feira)`), nenhum dia pré-selecionado, todos os dias visíveis em grade (sem rolagem lateral), recesso por período em `config.js` → `recesso`.
 - `config.js` → `agendaUrl`: com o link da agenda do Comercial, a página troca a escolha de dia/horário por um botão para essa agenda.
-- Contagem: a roda já nasce no número certo (sem passar por números errados), só esmaece ao entrar.
 - Barra fixa: só aparece depois dos botões do topo e some em Como funciona, no agendamento e no rodapé (calculado pela rolagem).
 - Privacidade também no fluxo do WhatsApp (aviso abaixo do botão).
 - Topo de `privacidade.html` e `termos.html` refeito com o menu atual (estava quebrado).

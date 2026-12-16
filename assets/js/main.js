@@ -119,9 +119,16 @@
       s.classList.toggle('cur', +s.dataset.v === at && a < .5);
     });
   }
-  /* a roda já nasce parada no número certo (sem passar por números errados);
-     a entrada é só um esmaecer suave, feito no CSS */
-  function spin(d) { placeWheel(d); }
+  function spin(d) {
+    if (reduce) { placeWheel(d); return; }
+    const from = d + 12, t0 = performance.now(), dur = 1700;
+    const step = t => {
+      const p = clamp((t - t0) / dur);
+      placeWheel(from + (d - from) * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 
   function buildMonth() {
     const box = $('month'); if (!box) return;

@@ -662,8 +662,5 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 /* aviso de privacidade no fluxo do WhatsApp */
 .privacy-note{font-size:.78rem;line-height:1.45;color:var(--t3);text-align:center;margin-top:6px}
 .privacy-note a{color:var(--blue-d)}
-/* contagem: entra esmaecendo, já no número certo */
-@media (prefers-reduced-motion:no-preference){.wheel{animation:wheelIn .9s ease-out both}}
-@keyframes wheelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* o fim da página ganha espaço para a barra fixa não cobrir o último conteúdo */
 main{padding-bottom:var(--dock-h)}
