@@ -67,7 +67,7 @@
 <div class="frame">
  <header class="panel hero on-blue" id="topo">
   <div class="top">
-   <div>
+   <div class="hero-copy">
     <p class="tag live">Para conselhos profissionais</p>
     <h1 class="h1" style="margin-top:18px">O prazo corre. <span>A prova precisa chegar antes.</span></h1>
     <p class="sub">Notificação extrajudicial multicanal com prova de envio, entrega e leitura, para o conselho cobrar com segurança jurídica e reduzir risco de nulidade.</p>
@@ -88,7 +88,7 @@
     </div>
    </aside>
   </div>
-  <ol class="pillars" aria-label="O que o laudo registra">
+  <ol class="pillars" data-lenis-prevent-touch aria-label="O que o laudo registra">
    <li><b>#01</b><span>Envio</span><small>Canal, data e hora</small></li>
    <li><b>#02</b><span>Entrega</span><small>Evento registrado</small></li>
    <li><b>#03</b><span>Leitura</span><small>Quando o canal permite</small></li>
@@ -138,8 +138,12 @@
    <h2 class="h2" id="t-prova">O problema nunca foi o canal. É a prova.</h2>
    <p class="sub">Print mostra uma tela. O laudo AR Online registra canal, data e hora, entrega, leitura quando disponível, hash e trilha de auditoria para juntada.</p>
   </div>
-  <div class="vs">
-   <div class="inner bad">
+  <div class="seg" id="seg" role="tablist" aria-label="Comparar print e laudo" data-on="good">
+   <button type="button" role="tab" id="segBad" aria-selected="false" aria-controls="vsBad" data-show="bad">Print ou aviso</button>
+   <button type="button" role="tab" id="segGood" aria-selected="true" aria-controls="vsGood" data-show="good">Laudo AR Online</button>
+  </div>
+  <div class="vs" id="vs" data-show="good">
+   <div class="inner bad" id="vsBad">
     <div class="head"><h3 class="h3">Print ou aviso simples</h3><span class="badge">Mostra uma tela</span></div>
     <dl>
      <div><dt>Chegou?</dt><dd>Mostra uma tela, no máximo que algo chegou</dd></div>
@@ -148,7 +152,7 @@
      <div><dt>Em que ordem?</dt><dd>Fácil de contestar</dd></div>
     </dl>
    </div>
-   <div class="inner good">
+   <div class="inner good" id="vsGood">
     <div class="head"><h3 class="h3">Laudo AR Online</h3><span class="badge">Pronto para juntada</span></div>
     <dl>
      <div><dt>Chegou?</dt><dd>Entrega e leitura, quando disponível</dd></div>
@@ -332,7 +336,7 @@
    <h2 class="h2 s">Plano de retomada em 30 dias.</h2>
    <p class="sub">Com Customer Success dedicado, tecnologia, jurídico e marketing. A equipe do conselho ainda recebe a trilha da Uni-AR para dominar a plataforma e a leitura do laudo.</p>
   </div>
-  <ol class="weeks">
+  <ol class="weeks" data-lenis-prevent-touch>
    <li class="inner week"><span class="k">Semana 1</span><div class="meter"><i style="width:25%"></i></div><h3 class="h3">Diagnóstico</h3><p>Volumetria, motivo da parada e revisão técnica da integração.</p></li>
    <li class="inner week"><span class="k">Semana 2</span><div class="meter"><i style="width:50%"></i></div><h3 class="h3">Configuração</h3><p>Base normalizada, régua montada e modelos aprovados.</p></li>
    <li class="inner week"><span class="k">Semana 3</span><div class="meter"><i style="width:75%"></i></div><h3 class="h3">Disparos</h3><p>Envios reiniciados com acompanhamento diário do CS.</p></li>
@@ -367,7 +371,7 @@
 
    <fieldset>
     <legend>1. Dia</legend>
-    <div class="dates" id="dates" role="radiogroup" aria-label="Dias disponíveis"></div>
+    <div class="dates" id="dates" role="radiogroup" aria-label="Dias disponíveis" data-lenis-prevent-touch></div>
    </fieldset>
    <fieldset>
     <legend>2. Horário</legend>

@@ -48,7 +48,8 @@
      Desligada para quem pede menos movimento no sistema. */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    /* syncTouch: o dedo também ganha a rolagem suave, com inércia ao soltar */
+    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, syncTouch: true, syncTouchLerp: 0.075, touchInertiaMultiplier: 28 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
@@ -175,6 +176,23 @@
       if (e.isIntersecting) { bars.classList.remove('pre'); io.disconnect(); }
     }), { threshold: .4 });
     io.observe(bars);
+  }
+
+  /* ---------- comparação no celular: duas abas, um lado por vez ---------- */
+  const seg = $('seg'), vs = $('vs');
+  if (seg && vs) {
+    const tabs = [...seg.querySelectorAll('[role=tab]')];
+    const show = k => {
+      seg.dataset.on = k; vs.dataset.show = k;
+      tabs.forEach(t => { const on = t.dataset.show === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    };
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.show)));
+    seg.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const k = seg.dataset.on === 'good' ? 'bad' : 'good';
+      show(k); seg.querySelector(`[data-show=${k}]`).focus();
+    });
+    show('good');
   }
 
   /* ---------- tudo que é ligado à rolagem roda num único quadro ---------- */
