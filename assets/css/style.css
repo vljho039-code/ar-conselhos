@@ -586,6 +586,12 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .stat p{margin-top:10px;font-size:.82rem;line-height:1.45}
   .stat .src{font-size:.68rem;padding-top:10px}
 
+  /* como funciona: título numa coluna só, largura toda */
+  .hs-head,.story.live .hs-head{grid-template-columns:minmax(0,1fr);gap:0}
+  .story.live .hs-head .tag{display:inline-flex}
+  .story.live .hs-head .h2{font-size:1.75rem;margin-top:10px}
+  .story.live .progress{margin-top:16px}
+
   /* 03 · caso */
   .case-wrap{gap:12px;margin-top:24px}
   .case-num{padding:22px;border-radius:24px;gap:18px}
@@ -622,6 +628,15 @@ footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .dock p{font-size:.84rem}
   .dock .wa{width:44px;height:44px;border-radius:50%}
   .dock .btn{border-radius:999px;padding:0 20px}
+}
+/* celulares bem estreitos (até 360px) */
+@media (max-width:360px){
+  .h1{font-size:2.3rem}
+  .deadline{--fs:7rem;--tf:2rem;padding-inline:16px}
+  .dock{padding-left:6px}
+  .dock p{display:none}
+  .dock .btn{flex:1}
+  .hero .btn.go{font-size:.9rem;padding-left:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
